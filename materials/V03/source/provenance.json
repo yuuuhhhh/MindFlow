@@ -1,0 +1,188 @@
+{
+  "video_id": "V03",
+  "archive_name": "李昊然_天文学实验材料_太阳系概括.zip",
+  "archive_sha256": "f9b4d14632430cffbfff8b14cbc1ee6358ff9f884473ccd45ecb037254bd4caa",
+  "archive_size_bytes": 1013412410,
+  "source_documents": [
+    {
+      "file": "01_original.txt",
+      "original_name": "李昊然_天文学实验材料_太阳系概括/基本信息.txt",
+      "source_encoding": "utf-8-sig",
+      "size_bytes": 387,
+      "sha256": "fdcb633125b9b4dcfa56d7f5288baa23a1c203a6a2ae3027653d85f7d2008d00",
+      "member_crc32": "74db7726",
+      "byte_identical_to_archive_member": true
+    },
+    {
+      "file": "02_original.txt",
+      "original_name": "李昊然_天文学实验材料_太阳系概括/暂停.txt",
+      "source_encoding": "utf-8-sig",
+      "size_bytes": 529,
+      "sha256": "12e58e4e9c7b7e194e0f1f84e8dfb03b35243bc8fcfa64353c32095f41d61b2e",
+      "member_crc32": "6c5174af",
+      "byte_identical_to_archive_member": true
+    },
+    {
+      "file": "03_original.txt",
+      "original_name": "李昊然_天文学实验材料_太阳系概括/问题.txt",
+      "source_encoding": "utf-8-sig",
+      "size_bytes": 576,
+      "sha256": "0651d2ed1ec8fd4cf5adb4317917438177340a48fcb8d6978809196d66bf29ee",
+      "member_crc32": "45844b01",
+      "byte_identical_to_archive_member": true
+    }
+  ],
+  "video_member": {
+    "name": "李昊然_天文学实验材料_太阳系概括/太阳系概括.mp4",
+    "size_bytes": 1014625642,
+    "member_crc32": "9f6c31c2",
+    "extracted_by_this_script": false
+  },
+  "text_members_crc_checked": true,
+  "source_text_bytes_preserved": true,
+  "parser_newlines": "CR sequences and empty lines normalized only for parsing; original TXT bytes retained.",
+  "source_fields": {
+    "视频标题": "",
+    "学科": "太阳系总览",
+    "实际时长": "13分56秒",
+    "来源链接": "https://www.icourse163.org/course/HUST-1001738013?from=searchPage&outVendor=zw_mooc_pcssjg_",
+    "提交人": "李昊然",
+    "来源课程": "天文学",
+    "开课学校": "华中科技大学",
+    "授课教师": "徐学军",
+    "视频格式": "MP4",
+    "视频编码": "H.264（AVC）",
+    "分辨率": "1920 × 1080"
+  },
+  "stated_duration_seconds": 836,
+  "supplied_segment_rows": [
+    {
+      "segment_index": 1,
+      "start_seconds": 0,
+      "end_seconds": 75,
+      "duration_seconds": 75
+    },
+    {
+      "segment_index": 2,
+      "start_seconds": 75,
+      "end_seconds": 150,
+      "duration_seconds": 75
+    },
+    {
+      "segment_index": 3,
+      "start_seconds": 150,
+      "end_seconds": 262,
+      "duration_seconds": 112
+    },
+    {
+      "segment_index": 4,
+      "start_seconds": 262,
+      "end_seconds": 324,
+      "duration_seconds": 62
+    },
+    {
+      "segment_index": 5,
+      "start_seconds": 324,
+      "end_seconds": 384,
+      "duration_seconds": 60
+    },
+    {
+      "segment_index": 6,
+      "start_seconds": 384,
+      "end_seconds": 479,
+      "duration_seconds": 95
+    },
+    {
+      "segment_index": 7,
+      "start_seconds": 479,
+      "end_seconds": 542,
+      "duration_seconds": 63
+    },
+    {
+      "segment_index": 8,
+      "start_seconds": 542,
+      "end_seconds": 614,
+      "duration_seconds": 72
+    },
+    {
+      "segment_index": 9,
+      "start_seconds": 614,
+      "end_seconds": 734,
+      "duration_seconds": 120
+    },
+    {
+      "segment_index": 10,
+      "start_seconds": 734,
+      "end_seconds": 836,
+      "duration_seconds": 102
+    }
+  ],
+  "pause_seconds": [
+    75,
+    150,
+    262,
+    324,
+    384,
+    479,
+    542,
+    614,
+    734
+  ],
+  "final_boundary_rule": "First 9 supplied boundaries retained; final boundary comes from actual media EOF.",
+  "normalization_decisions": [
+    {
+      "field": "title",
+      "source_field_value": "",
+      "value": "太阳系概括",
+      "basis": "视频标题字段空白；采用提供的视频文件名（不含扩展名）。"
+    },
+    {
+      "field": "discipline",
+      "source_field_value": "太阳系总览",
+      "value": "天文学",
+      "basis": "学科字段写为主题“太阳系总览”；学科采用来源课程“天文学”。"
+    },
+    {
+      "field": "quiz_options",
+      "value": "A/B/C/D",
+      "basis": "原选项a/b/c/d仅统一为系统的大写ID，选项文字和答案不改写。"
+    },
+    {
+      "field": "quiz_Q04_C",
+      "value": "内径在相等时间扫过面积相同",
+      "basis": "原文字面“内径”保留，未擅自修正原题。"
+    }
+  ],
+  "missing_segment_summaries": true,
+  "missing_quiz_auxiliary_fields": [
+    "explanation",
+    "answer_time_seconds",
+    "segment_indices"
+  ],
+  "source_question_count": 4,
+  "source_correct_option_ids": [
+    "a",
+    "b",
+    "b",
+    "d"
+  ],
+  "source_video_sha256": "0c9036da72e0bc169e2c826b08fe58dc6666e32d886f8f954cce52d04aade655",
+  "video_member_crc_checked_by_extraction": true,
+  "actual_media_observed": {
+    "width": 1924,
+    "height": 1080,
+    "fps": 30.0,
+    "duration_seconds": 836.501
+  },
+  "stated_vs_actual_duration_delta_seconds": 0.5009999999999764,
+  "stated_resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "resolution_matches_source_text": false,
+  "final_segment_observed": {
+    "start_seconds": 734,
+    "end_seconds": 836.501,
+    "rule": "Keep the complete provided movie through actual EOF; do not truncate to the rounded TXT time."
+  }
+}

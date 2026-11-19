@@ -1,0 +1,172 @@
+{
+  "video_id": "V07",
+  "archive_name": "梁轩华_逻辑学实验材料.zip",
+  "archive_sha256": "a1f19ba1a3e62397f1cee696872e2e3c727c254ad75abd636b2b1746ad541447",
+  "archive_size_bytes": 58406471,
+  "original_video_sha256": "3a11f0df935f394588666291973f5ee60d2b061d8297aaf5519ecb9085aac2b2",
+  "original_video_size_bytes": 59010816,
+  "source_documents": [
+    {
+      "original_member": "梁轩华_逻辑学实验材料/01_完整视频_批判性思维与论证评价.mp4",
+      "original_member_crc32": "c63ff20e",
+      "original_size_bytes": 59010816,
+      "output_file": "extracted\\materials\\V07\\video.mp4",
+      "sha256": "3a11f0df935f394588666291973f5ee60d2b061d8297aaf5519ecb9085aac2b2",
+      "source_encoding": null
+    },
+    {
+      "original_member": "梁轩华_逻辑学实验材料/02_视频基本信息.txt",
+      "original_member_crc32": "65d63cb1",
+      "original_size_bytes": 562,
+      "output_file": "normalized\\V07\\source\\02_original.txt",
+      "sha256": "a3cba1fd366a1e6b56d7f5c346e90967d0610382ef94ff9779d9ba0304dc319c",
+      "source_encoding": "utf-8-sig"
+    },
+    {
+      "original_member": "梁轩华_逻辑学实验材料/03_十个片段的暂停时间表.txt",
+      "original_member_crc32": "d8a4ce2a",
+      "original_size_bytes": 667,
+      "output_file": "normalized\\V07\\source\\03_original.txt",
+      "sha256": "5fe6504f57dedbdeb0f8c2965be89fe512db19c931b773a74416801653fc85af",
+      "source_encoding": "utf-8-sig"
+    },
+    {
+      "original_member": "梁轩华_逻辑学实验材料/04_课后检测题及答案.txt",
+      "original_member_crc32": "f383c62b",
+      "original_size_bytes": 3464,
+      "output_file": "normalized\\V07\\source\\04_original.txt",
+      "sha256": "31e576468a23a05c2f677684c05a2d0b25ca10d1e108d2bc8b585679f92f86d9",
+      "source_encoding": "utf-8-sig"
+    }
+  ],
+  "zip_member_crc_checked": true,
+  "video_byte_identical_to_archive_member": true,
+  "title": "批判性思维与论证评价",
+  "discipline": "逻辑学",
+  "actual_duration_seconds": 600.021333,
+  "declared_duration_seconds": 600.02,
+  "segmentation_declared_end_seconds": 600.02,
+  "duration_difference_seconds": 0.001333,
+  "codecs": [
+    "avc1",
+    "mp4a"
+  ],
+  "pause_seconds": [
+    51.79,
+    113.98,
+    179.67,
+    227.5,
+    284.45,
+    348.59,
+    414.18,
+    465.8,
+    530.35
+  ],
+  "question_count": 4,
+  "missing_segment_summaries": true,
+  "quiz_auxiliary_missing": [
+    "V07_Q01",
+    "V07_Q03",
+    "V07_Q04"
+  ],
+  "question_reference_normalization": [
+    {
+      "question_id": "V07_Q01",
+      "source_reference_text": "约 00:18-00:51，核心理念与初学者常见错误；约 00:52-01:17，三类具体情况。",
+      "all_source_reference_ranges_seconds": [
+        [
+          18.0,
+          51.0
+        ],
+        [
+          52.0,
+          77.0
+        ]
+      ],
+      "answer_time_seconds_policy": "Single supplied range retained; multiple non-contiguous ranges use null in single-range schema and all ranges remain in source_answer_time_ranges.",
+      "segment_indices_policy": "Derived by intersection of all supplied reference ranges with video segments.",
+      "segment_indices": [
+        1,
+        2
+      ]
+    },
+    {
+      "question_id": "V07_Q02",
+      "source_reference_text": "约 01:47-03:20，三个步骤的划分及各步内容。",
+      "all_source_reference_ranges_seconds": [
+        [
+          107.0,
+          200.0
+        ]
+      ],
+      "answer_time_seconds_policy": "Single supplied range retained; multiple non-contiguous ranges use null in single-range schema and all ranges remain in source_answer_time_ranges.",
+      "segment_indices_policy": "Derived by intersection of all supplied reference ranges with video segments.",
+      "segment_indices": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "question_id": "V07_Q03",
+      "source_reference_text": "约 05:48-07:00，墨子的回应及“典型的类比论证”的判定；约 02:51-02:59，四种论证方式的列举。",
+      "all_source_reference_ranges_seconds": [
+        [
+          348.0,
+          420.0
+        ],
+        [
+          171.0,
+          179.0
+        ]
+      ],
+      "answer_time_seconds_policy": "Single supplied range retained; multiple non-contiguous ranges use null in single-range schema and all ranges remain in source_answer_time_ranges.",
+      "segment_indices_policy": "Derived by intersection of all supplied reference ranges with video segments.",
+      "segment_indices": [
+        3,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "question_id": "V07_Q04",
+      "source_reference_text": "约 07:01-07:45，漏洞的分析；约 07:46-08:58，补充论证及莒、陈、蔡案例；约 09:14-09:35，总结中点明归纳论证。",
+      "all_source_reference_ranges_seconds": [
+        [
+          421.0,
+          465.0
+        ],
+        [
+          466.0,
+          538.0
+        ],
+        [
+          554.0,
+          575.0
+        ]
+      ],
+      "answer_time_seconds_policy": "Single supplied range retained; multiple non-contiguous ranges use null in single-range schema and all ranges remain in source_answer_time_ranges.",
+      "segment_indices_policy": "Derived by intersection of all supplied reference ranges with video segments.",
+      "segment_indices": [
+        8,
+        9,
+        10
+      ]
+    }
+  ],
+  "normalization_changes": "Question prompts, option wording, answer keys and explanations copied exactly; formatting and IDs normalized.",
+  "final_boundary_rule": "Actual video end, without truncation to source rounded timestamp.",
+  "issues": [
+    {
+      "code": "segment_summaries_missing",
+      "severity": "auxiliary",
+      "action": "Retain ten nulls; do not invent summaries."
+    },
+    {
+      "code": "multiple_answer_reference_ranges",
+      "severity": "informational",
+      "action": "Current single-range field remains null; all source ranges remain in quiz source_answer_time_ranges and provenance."
+    }
+  ]
+}

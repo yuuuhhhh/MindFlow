@@ -1,0 +1,54 @@
+{
+  "video_id": "V06",
+  "archive_name": "钟雨函_经济地理学实验材料.zip",
+  "archive_sha256": "ef469e0fee37cfbe7db83455682117685b63feafa97643f47e87a2e88def03ff",
+  "archive_size_bytes": 42994167,
+  "original_member": "钟雨函_经济地理学实验材料/01_完整视频_经济地理学的概念与内涵.mp4",
+  "original_member_crc32": "e65bd139",
+  "output_path": "materials/V06/video.mp4",
+  "video_sha256": "e3c41c60bafd20bfa93586c3581d644b85136945974f6cf54c778abbe3807605",
+  "size_bytes": 43739912,
+  "byte_identical_to_archive_member": true,
+  "title": "经济地理学的概念与内涵",
+  "discipline": "地理学（经济地理学）",
+  "declared_duration_seconds": 616.48,
+  "actual_duration_seconds": 616.48,
+  "duration_difference_seconds": 0.0,
+  "codecs": [
+    "avc1",
+    "mp4a"
+  ],
+  "pause_seconds": [
+    58.53,
+    124.97,
+    187.19,
+    249.59,
+    305.7,
+    367.13,
+    418.14,
+    486.5,
+    549.32
+  ],
+  "question_count": 4,
+  "missing_segment_summaries": true,
+  "quiz_auxiliary_missing": [],
+  "content_changes": "No question wording/options/answer keys changed; option IDs normalized to A-D.",
+  "final_boundary_rule": "Actual media end; supplied final timestamp is not an intermediate pause.",
+  "source_documents": [
+    {
+      "file": "01_original.txt",
+      "original_name": "钟雨函_经济地理学实验材料/02_视频基本信息.txt",
+      "source_encoding": "utf-8-sig"
+    },
+    {
+      "file": "02_original.txt",
+      "original_name": "钟雨函_经济地理学实验材料/03_十个片段的暂停时间表.txt",
+      "source_encoding": "utf-8-sig"
+    },
+    {
+      "file": "03_original.txt",
+      "original_name": "钟雨函_经济地理学实验材料/04_课后检测题及答案.txt",
+      "source_encoding": "utf-8-sig"
+    }
+  ]
+}

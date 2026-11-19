@@ -1,0 +1,55 @@
+{
+  "video_id": "V04",
+  "archive_name": "杨启跃_大古都实验材料(1).zip",
+  "archive_sha256": "448d7d6ee5e6f4377dd0cc4c19dcd46efa4820b186b32eba913accd026c915e3",
+  "archive_size_bytes": 82762907,
+  "original_member": "杨启跃_大古都实验材料/01_完整视频_大古都.mp4",
+  "original_member_crc32": "5a38a55d",
+  "output_path": "materials/V04/video.mp4",
+  "video_sha256": "87389f55671af7607e7594a3ba7920f4e56032a521e08e2376cf6a5040cdd328",
+  "size_bytes": 82760343,
+  "byte_identical_to_archive_member": true,
+  "title": "大古都",
+  "discipline": "历史学（中国通史）",
+  "declared_duration_seconds": 550.22,
+  "actual_duration_seconds": 550.221,
+  "duration_difference_seconds": 0.001,
+  "codecs": [
+    "avc1",
+    "mp4a",
+    "tx3g"
+  ],
+  "pause_seconds": [
+    54.36,
+    121.32,
+    177.92,
+    232.16,
+    290.72,
+    350.12,
+    406.96,
+    452.88,
+    497.96
+  ],
+  "question_count": 4,
+  "missing_segment_summaries": true,
+  "quiz_auxiliary_missing": [],
+  "content_changes": "No question wording/options/answer keys changed; option IDs normalized to A-D.",
+  "final_boundary_rule": "Actual media end; supplied final timestamp is not an intermediate pause.",
+  "source_documents": [
+    {
+      "file": "01_original.txt",
+      "original_name": "杨启跃_大古都实验材料/02_视频基本信息.txt",
+      "source_encoding": "utf-8-sig"
+    },
+    {
+      "file": "02_original.txt",
+      "original_name": "杨启跃_大古都实验材料/03_十个片段的暂停时间表.txt",
+      "source_encoding": "utf-8-sig"
+    },
+    {
+      "file": "03_original.txt",
+      "original_name": "杨启跃_大古都实验材料/04_课后检测题及答案.txt",
+      "source_encoding": "utf-8-sig"
+    }
+  ]
+}

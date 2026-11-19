@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "video_id": "V03",
+  "quiz_version": "2026-11-19-solar-v1",
+  "questions": [
+    {
+      "question_id": "V03_Q01",
+      "prompt": "最大的小行星是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "谷神星"
+        },
+        {
+          "id": "B",
+          "text": "冥王星"
+        },
+        {
+          "id": "C",
+          "text": "半人马阿尔法星座"
+        },
+        {
+          "id": "D",
+          "text": "厄里斯"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": null,
+      "answer_time_seconds": null,
+      "segment_indices": null
+    },
+    {
+      "question_id": "V03_Q02",
+      "prompt": "可以整夜见到的行星叫做？",
+      "options": [
+        {
+          "id": "A",
+          "text": "地内行星"
+        },
+        {
+          "id": "B",
+          "text": "地外行星"
+        },
+        {
+          "id": "C",
+          "text": "类地行星"
+        },
+        {
+          "id": "D",
+          "text": "类木行星"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": null,
+      "answer_time_seconds": null,
+      "segment_indices": null
+    },
+    {
+      "question_id": "V03_Q03",
+      "prompt": "以下哪点不是类木行星的特点？",
+      "options": [
+        {
+          "id": "A",
+          "text": "气态构成"
+        },
+        {
+          "id": "B",
+          "text": "密度高"
+        },
+        {
+          "id": "C",
+          "text": "有光环"
+        },
+        {
+          "id": "D",
+          "text": "有多卫星"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": null,
+      "answer_time_seconds": null,
+      "segment_indices": null
+    },
+    {
+      "question_id": "V03_Q04",
+      "prompt": "以下哪个选项不符合开普勒行星运动规律?",
+      "options": [
+        {
+          "id": "A",
+          "text": "行星运动为椭圆形"
+        },
+        {
+          "id": "B",
+          "text": "太阳位于焦点上"
+        },
+        {
+          "id": "C",
+          "text": "内径在相等时间扫过面积相同"
+        },
+        {
+          "id": "D",
+          "text": "行星公转周期与轨道半长径之比为常数"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": null,
+      "answer_time_seconds": null,
+      "segment_indices": null
+    }
+  ]
+}

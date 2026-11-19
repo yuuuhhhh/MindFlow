@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "video_id": "V01",
+  "quiz_version": "2026-11-19-embodied-v1",
+  "questions": [
+    {
+      "question_id": "V01_Q01",
+      "prompt": "根据视频内容，情绪情感的性质是由什么决定的？",
+      "options": [
+        {
+          "id": "A",
+          "text": "环境因素"
+        },
+        {
+          "id": "B",
+          "text": "认知"
+        },
+        {
+          "id": "C",
+          "text": "生理反应"
+        },
+        {
+          "id": "D",
+          "text": "物理温度"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "视频中明确指出，情绪情感的性质是由认知决定的。",
+      "answer_time_seconds": [
+        12.0,
+        15.0
+      ],
+      "segment_indices": [
+        1
+      ],
+      "source_evidence_note": "约 00:12-00:15，关于情绪性质的讲解。"
+    },
+    {
+      "question_id": "V01_Q02",
+      "prompt": "视频中对“具身认知”的定义是，什么与心理状态之间存在强烈的联系？",
+      "options": [
+        {
+          "id": "A",
+          "text": "认知方式"
+        },
+        {
+          "id": "B",
+          "text": "人们的生理体验"
+        },
+        {
+          "id": "C",
+          "text": "面部表情"
+        },
+        {
+          "id": "D",
+          "text": "外部刺激"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "视频中讲解的具身认知的定义为，人们的生理体验与心理状态之间存在强烈的联系。",
+      "answer_time_seconds": [
+        69.0,
+        100.0
+      ],
+      "segment_indices": [
+        2
+      ],
+      "source_evidence_note": "约 01:09-01:40，具身认知的定义。"
+    },
+    {
+      "question_id": "V01_Q03",
+      "prompt": "为什么用牙齿咬住笔杆会让人感觉情绪更积极？",
+      "options": [
+        {
+          "id": "A",
+          "text": "转移了对负面情绪的注意力"
+        },
+        {
+          "id": "B",
+          "text": "咬合动作能释放内心的压力"
+        },
+        {
+          "id": "C",
+          "text": "因为这个动作与微笑表情非常接近"
+        },
+        {
+          "id": "D",
+          "text": "笔杆的物理温度改变了情绪"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "实验表明，用牙齿咬住笔杆会使情绪更积极，因为这个动作与微笑表情非常接近，进而影响了心理状态。",
+      "answer_time_seconds": [
+        150.0,
+        169.0
+      ],
+      "segment_indices": [
+        3
+      ],
+      "source_evidence_note": "约 02:30-02:49，咬笔杆动作与情绪关联的说明。"
+    },
+    {
+      "question_id": "V01_Q04",
+      "prompt": "视频中提到，以下哪一项物理因素也可以影响人们的情绪？",
+      "options": [
+        {
+          "id": "A",
+          "text": "物理温度"
+        },
+        {
+          "id": "B",
+          "text": "空间大小"
+        },
+        {
+          "id": "C",
+          "text": "环境噪音"
+        },
+        {
+          "id": "D",
+          "text": "光线明暗"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "视频中提到，除了生理动作外，外界的物理温度同样可以影响情绪。",
+      "answer_time_seconds": [
+        228.0,
+        232.0
+      ],
+      "segment_indices": [
+        4
+      ],
+      "source_evidence_note": "约 03:48-03:52，物理温度对情绪影响的讲解。"
+    }
+  ]
+}

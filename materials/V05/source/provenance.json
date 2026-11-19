@@ -1,0 +1,54 @@
+{
+  "video_id": "V05",
+  "archive_name": "蔡安苒_社会学实验材料.zip",
+  "archive_sha256": "9af588c6d514a1c9f60abb4e64edbe20ca6de807fa7003a44f31c6c0382b7be4",
+  "archive_size_bytes": 152605493,
+  "original_member": "蔡安苒_社会学实验材料/01_完整视频_什么是社会化.mp4",
+  "original_member_crc32": "1dd5cfa8",
+  "output_path": "materials/V05/video.mp4",
+  "video_sha256": "5810db097e57a1ec4ef2774f9d5ad48670bcc2088638b2e7a3dd4f620cd49ac2",
+  "size_bytes": 152838106,
+  "byte_identical_to_archive_member": true,
+  "title": "什么是社会化？",
+  "discipline": "社会学",
+  "declared_duration_seconds": 613.72,
+  "actual_duration_seconds": 613.718,
+  "duration_difference_seconds": -0.002,
+  "codecs": [
+    "avc1",
+    "mp4a"
+  ],
+  "pause_seconds": [
+    62.6,
+    116.5,
+    180.3,
+    243.2,
+    308.0,
+    378.0,
+    437.5,
+    504.1,
+    557.0
+  ],
+  "question_count": 4,
+  "missing_segment_summaries": true,
+  "quiz_auxiliary_missing": [],
+  "content_changes": "No question wording/options/answer keys changed; option IDs normalized to A-D.",
+  "final_boundary_rule": "Actual media end; supplied final timestamp is not an intermediate pause.",
+  "source_documents": [
+    {
+      "file": "01_original.txt",
+      "original_name": "蔡安苒_社会学实验材料/02_视频基本信息.txt",
+      "source_encoding": "utf-8-sig"
+    },
+    {
+      "file": "02_original.txt",
+      "original_name": "蔡安苒_社会学实验材料/03_十个片段的暂停时间表.txt",
+      "source_encoding": "utf-8-sig"
+    },
+    {
+      "file": "03_original.txt",
+      "original_name": "蔡安苒_社会学实验材料/04_课后检测题及答案.txt",
+      "source_encoding": "utf-8-sig"
+    }
+  ]
+}

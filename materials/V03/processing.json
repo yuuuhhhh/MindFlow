@@ -1,0 +1,253 @@
+{
+  "processing_date": "2026-11-19",
+  "method": "H.264 QSV ICQ17 slow; audio/other streams copied",
+  "encoding_parameters": {
+    "ffmpeg_version": "7.1",
+    "encoder": "h264_qsv",
+    "global_quality": 17,
+    "preset": "slow",
+    "copyts": true,
+    "fps_mode": "passthrough",
+    "encoder_time_base": "demux",
+    "movie_timescale": 1000,
+    "video_track_timescale": 30,
+    "mapping": "all input streams",
+    "nonvideo_codec": "copy",
+    "movflags": "+faststart"
+  },
+  "user_selected_policy": "No obvious visual change; original audio retained",
+  "original_package": "raw_materials/李昊然_天文学实验材料_太阳系概括.zip",
+  "verification": {
+    "video_id": "V03",
+    "source": "C:\\Users\\yuhan\\Documents\\Codex\\2026-11-15\\8-h-l-10-1-1\\work\\v03-solar-20261119\\source\\video.mp4",
+    "output": "C:\\Users\\yuhan\\Documents\\Codex\\2026-11-15\\8-h-l-10-1-1\\work\\v03-solar-20261119\\compression\\final\\V03\\video.mp4",
+    "source_bytes": 1014625642,
+    "output_bytes": 321636638,
+    "source_sha256": "0c9036da72e0bc169e2c826b08fe58dc6666e32d886f8f954cce52d04aade655",
+    "output_sha256": "2b5c00ace14bc137d0342c21b5c310c45e66e2c6a1f6eb8113e1cbe3fdd50674",
+    "encode_seconds": 302.12951649999013,
+    "quality_decode_seconds": 313.9139320999966,
+    "source_metadata": {
+      "tracks": [
+        {
+          "edit_list": [
+            {
+              "duration": 836500,
+              "media_time": 1
+            }
+          ],
+          "timescale": 30,
+          "duration_ticks": 25095,
+          "duration_fraction": "1673/2",
+          "type": "vide",
+          "sample_count": 25095
+        },
+        {
+          "edit_list": [
+            {
+              "duration": 836500,
+              "media_time": 1024
+            }
+          ],
+          "timescale": 44100,
+          "duration_ticks": 36890696,
+          "duration_fraction": "9222674/11025",
+          "type": "soun",
+          "sample_count": 36026
+        }
+      ],
+      "movie_timescale": 1000,
+      "movie_duration_ticks": 836501,
+      "duration_fraction": "836501/1000",
+      "duration_seconds": 836.501
+    },
+    "output_metadata": {
+      "tracks": [
+        {
+          "edit_list": [
+            {
+              "duration": 836500,
+              "media_time": 1
+            }
+          ],
+          "timescale": 30,
+          "duration_ticks": 25095,
+          "duration_fraction": "1673/2",
+          "type": "vide",
+          "sample_count": 25095
+        },
+        {
+          "edit_list": [
+            {
+              "duration": 836500,
+              "media_time": 1024
+            }
+          ],
+          "timescale": 44100,
+          "duration_ticks": 36890674,
+          "duration_fraction": "18445337/22050",
+          "type": "soun",
+          "sample_count": 36026
+        }
+      ],
+      "movie_timescale": 1000,
+      "movie_duration_ticks": 836500,
+      "duration_fraction": "1673/2",
+      "duration_seconds": 836.5
+    },
+    "movie_duration_exactly_identical": false,
+    "duration_delta_seconds": -0.001,
+    "duration_delta_fraction": "-1/1000",
+    "original_movie_tick_seconds": 0.001,
+    "video_packet_duration_differences": [],
+    "source_frame_count": 25095,
+    "output_frame_count": 25095,
+    "first_video_pts": "0",
+    "last_video_pts": "12547/15",
+    "source_audio_hashes": [
+      [
+        "0",
+        "d4f3e18dc63f99929f0b56280de77d79860d2564d771093a5c9915e14a4cfe26"
+      ]
+    ],
+    "output_audio_hashes": [
+      [
+        "0",
+        "d4f3e18dc63f99929f0b56280de77d79860d2564d771093a5c9915e14a4cfe26"
+      ]
+    ],
+    "ssim_sampled_every_30th_frame": 0.993833,
+    "vmaf_sampled_every_30th_frame": {
+      "min": 96.023516,
+      "max": 100.0,
+      "mean": 99.540557,
+      "harmonic_mean": 99.535328
+    },
+    "quality_source_frame_stride": 30,
+    "quality_sampling_note": "Both full videos are decoded; quality metrics select frame indices 0,30,60,... before filtering.",
+    "codec_streams": [
+      "Stream #0:0[0x1](und): Video: h264 (Main) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1924x1080 [SAR 1:1 DAR 481:270], 9506 kb/s, 30 fps, 30 tbr, 30 tbn (default)",
+      "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 44100 Hz, stereo, fltp, 191 kb/s (default)",
+      "Stream #1:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1924x1080 [SAR 1:1 DAR 481:270], 2876 kb/s, 30 fps, 30 tbr, 30 tbn (default)",
+      "Stream #1:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 44100 Hz, stereo, fltp, 191 kb/s (default)",
+      "Stream #0:0 (h264) -> select:default",
+      "Stream #1:0 (h264) -> select:default",
+      "ssim:default -> Stream #0:0 (wrapped_avframe)",
+      "libvmaf:default -> Stream #0:1 (wrapped_avframe)",
+      "Stream #1:1 -> #0:2 (aac (native) -> pcm_s16le (native))",
+      "Stream #0:0: Video: wrapped_avframe, yuv420p(tv, bt709, progressive), 1924x1080 [SAR 1:1 DAR 481:270], q=2-31, 200 kb/s, 1000k tbn (default)",
+      "Stream #0:1: Video: wrapped_avframe, yuv420p(tv, bt709, progressive), 1924x1080 [SAR 1:1 DAR 481:270], q=2-31, 200 kb/s, 1000k tbn",
+      "Stream #0:2(und): Audio: pcm_s16le, 44100 Hz, stereo, s16, 1411 kb/s (default)"
+    ],
+    "checks": {
+      "video_pts_identical": true,
+      "video_frame_count_identical": true,
+      "movie_duration_within_one_original_tick": true,
+      "movie_timescale_identical": true,
+      "track_timescales_identical": true,
+      "all_audio_payload_hashes_identical": true,
+      "decode_without_errors": true,
+      "file_smaller": true,
+      "audio_packet_pts_duration_size_payload_identical": true,
+      "decoded_pcm_f32le_sha256_identical": true,
+      "video_resolution_fps_pixel_format_color_sar_identical": true,
+      "low_vmaf_frames_reviewed": true,
+      "representative_visual_review_passed": true
+    },
+    "additional_audit_complete": true,
+    "base_verification_passed": true,
+    "approved_for_replacement": true,
+    "source_video_format": {
+      "pixel_format": "yuv420p",
+      "color_and_scan_attributes": "tv, bt709, progressive",
+      "width": 1924,
+      "height": 1080,
+      "fps": "30",
+      "sample_aspect_ratio": "1:1"
+    },
+    "output_video_format": {
+      "pixel_format": "yuv420p",
+      "color_and_scan_attributes": "tv, bt709, progressive",
+      "width": 1924,
+      "height": 1080,
+      "fps": "30",
+      "sample_aspect_ratio": "1:1"
+    },
+    "source_audio_packet_count": 36026,
+    "output_audio_packet_count": 36026,
+    "source_audio_packet_signature_sha256": "d90a3f239c9641adc1ab73e1b8225bbf896ef6c9b804f06d896b016fee4cb9fc",
+    "output_audio_packet_signature_sha256": "d90a3f239c9641adc1ab73e1b8225bbf896ef6c9b804f06d896b016fee4cb9fc",
+    "source_decoded_pcm_f32le_sha256": [
+      [
+        "0",
+        "f0c942d0dd781f75a1b490512ea47345227af14ef3e4dfd9ca7f6d7030913b94"
+      ]
+    ],
+    "output_decoded_pcm_f32le_sha256": [
+      [
+        "0",
+        "f0c942d0dd781f75a1b490512ea47345227af14ef3e4dfd9ca7f6d7030913b94"
+      ]
+    ],
+    "audio_packet_differences": [],
+    "track_header_duration_deltas": [
+      {
+        "type": "vide",
+        "timescale": 30,
+        "source_duration_ticks": 25095,
+        "output_duration_ticks": 25095,
+        "delta_ticks": 0,
+        "delta_seconds": 0.0,
+        "source_edit_list": [
+          {
+            "duration": 836500,
+            "media_time": 1
+          }
+        ],
+        "output_edit_list": [
+          {
+            "duration": 836500,
+            "media_time": 1
+          }
+        ]
+      },
+      {
+        "type": "soun",
+        "timescale": 44100,
+        "source_duration_ticks": 36890696,
+        "output_duration_ticks": 36890674,
+        "delta_ticks": -22,
+        "delta_seconds": -0.0004988662131519275,
+        "source_edit_list": [
+          {
+            "duration": 836500,
+            "media_time": 1024
+          }
+        ],
+        "output_edit_list": [
+          {
+            "duration": 836500,
+            "media_time": 1024
+          }
+        ]
+      }
+    ],
+    "low_vmaf_frames_for_review": [],
+    "representative_visual_review": {
+      "reviewed_positions_seconds": [
+        30,
+        420,
+        790
+      ],
+      "comparison_views": [
+        "side-by-side full frame at 960px each",
+        "side-by-side native pixel 960x540 central crop"
+      ],
+      "observation": "Solar imagery, lecturer, Chinese text, tables and diagrams remain visually consistent; no obvious compression artifacts in reviewed stills.",
+      "result": "passed",
+      "scope": "Representative still comparisons, not mathematically lossless video.",
+      "source_video_sha256": "0c9036da72e0bc169e2c826b08fe58dc6666e32d886f8f954cce52d04aade655",
+      "candidate_video_sha256": "2b5c00ace14bc137d0342c21b5c310c45e66e2c6a1f6eb8113e1cbe3fdd50674"
+    }
+  }
+}

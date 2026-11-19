@@ -1,0 +1,46 @@
+{
+  "schema_version": "5.0",
+  "library_version": "replace-with-final-library-version",
+  "videos": [
+    {
+      "video_id": "V01",
+      "title": "示例主题（替换为真实标题）",
+      "discipline": "替换为学科",
+      "description": "替换为不带答案的主题介绍，帮助被试判断兴趣。",
+      "content_version": "1.0",
+      "segmentation_version": "1.0",
+      "path": "materials/V01/video.mp4",
+      "pause_seconds": [
+        55.2,
+        117.8,
+        176.4,
+        238.1,
+        300.5,
+        361.7,
+        420.3,
+        477.9,
+        540.1
+      ],
+      "segment_summaries": [
+        "第1段内容摘要",
+        "第2段内容摘要",
+        "第3段内容摘要",
+        "第4段内容摘要",
+        "第5段内容摘要",
+        "第6段内容摘要",
+        "第7段内容摘要",
+        "第8段内容摘要",
+        "第9段内容摘要",
+        "第10段内容摘要"
+      ],
+      "quiz_path": "config/quizzes/V01.json",
+      "enabled": true,
+      "source_url": "",
+      "source_note": "仅为结构示例；暂停时间必须按最终视频重新标注。",
+      "contributor": "素材整理人",
+      "reviewer": "复核人",
+      "review_status": "pending"
+    }
+  ],
+  "expected_video_count": 6
+}

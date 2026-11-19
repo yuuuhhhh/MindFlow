@@ -1,0 +1,14 @@
+视频基本信息
+
+视频标题：
+学科：太阳系总览
+实际时长：13分56秒
+来源链接：https://www.icourse163.org/course/HUST-1001738013?from=searchPage&outVendor=zw_mooc_pcssjg_
+提交人：李昊然
+
+来源课程：天文学
+开课学校：华中科技大学
+授课教师：徐学军
+视频格式：MP4
+视频编码：H.264（AVC）
+分辨率：1920 × 1080

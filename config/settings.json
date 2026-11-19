@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.0",
+  "software_version": "2.2.0",
+  "baseline_seconds": 30,
+  "baseline_instruction": "请保持睁眼，安静静息30秒。",
+  "nominal_sample_rate": 250,
+  "window_seconds": 5,
+  "data_timeout_seconds": 1,
+  "sequence_max_delta": 32,
+  "sequence_trust_seconds": 0.5,
+  "saturation_ratio": 0.98,
+  "page_heartbeat_seconds": 3,
+  "video_timeout_seconds": 5,
+  "queue_max_items": 20000,
+  "queue_max_age_seconds": 10,
+  "uv_scale": 0.0240405,
+  "uv_verified": true,
+  "channel_mapping": {
+    "channel_1": null,
+    "verified": false,
+    "channel_0": null
+  },
+  "validations": {
+    "saturation_verified": false,
+    "sample_rate_verified": false,
+    "commands_verified": false
+  },
+  "commands": [
+    "b"
+  ],
+  "target_name": "MindBridge-v3.11",
+  "service_uuid": "0000ae30-0000-1000-8000-00805f9b34fb",
+  "notify_uuid": "0000ae02-0000-1000-8000-00805f9b34fb",
+  "write_uuid": "0000ae01-0000-1000-8000-00805f9b34fb",
+  "questionnaires": {
+    "attention": {
+      "title": "注意力集中程度",
+      "question": "在刚才的视频片段中，你的注意力有多大程度集中在视频的学习内容上？",
+      "description": "",
+      "levels": [
+        {
+          "value": 1,
+          "label": "完全不集中",
+          "description": "几乎一直在走神，注意力基本没有放在学习内容上。"
+        },
+        {
+          "value": 2,
+          "label": "非常不集中",
+          "description": "大部分时间在走神，只有偶尔注意到视频内容。"
+        },
+        {
+          "value": 3,
+          "label": "比较不集中",
+          "description": "注意力经常离开学习内容，只有部分时间能够跟上讲解。"
+        },
+        {
+          "value": 4,
+          "label": "一般",
+          "description": "注意力时而集中、时而分散，两种状态大致各占一半。"
+        },
+        {
+          "value": 5,
+          "label": "比较集中",
+          "description": "大部分时间能够跟随视频讲解，但偶尔会走神。"
+        },
+        {
+          "value": 6,
+          "label": "非常集中",
+          "description": "几乎全程都在关注学习内容，只有短暂的分心。"
+        },
+        {
+          "value": 7,
+          "label": "完全集中",
+          "description": "整个片段的注意力始终集中在学习内容上，基本没有走神。"
+        }
+      ]
+    },
+    "effort": {
+      "title": "心理努力程度",
+      "question": "在刚才的视频片段中，为了理解视频的学习内容，你投入了多大程度的心理努力？",
+      "description": "心理努力指你为了理解、思考或整合学习内容而主动投入的脑力，不等同于视频的难度。",
+      "levels": [
+        {
+          "value": 1,
+          "label": "几乎没有努力",
+          "description": "几乎不需要投入脑力或主动思考。"
+        },
+        {
+          "value": 2,
+          "label": "非常少的努力",
+          "description": "只需要很少的脑力投入，基本无需费力思考。"
+        },
+        {
+          "value": 3,
+          "label": "比较少的努力",
+          "description": "需要进行少量思考，但整体比较轻松。"
+        },
+        {
+          "value": 4,
+          "label": "中等程度的努力",
+          "description": "需要投入适度的脑力进行理解和思考。"
+        },
+        {
+          "value": 5,
+          "label": "比较多的努力",
+          "description": "需要投入较多脑力，积极思考才能跟上内容。"
+        },
+        {
+          "value": 6,
+          "label": "非常多的努力",
+          "description": "需要持续投入大量脑力来理解和处理内容。"
+        },
+        {
+          "value": 7,
+          "label": "极大的努力",
+          "description": "需要并且实际投入了极大的脑力，持续进行高强度思考。"
+        }
+      ]
+    }
+  },
+  "adc_bits": 24,
+  "candidate_adc_gain": 12,
+  "uv_unit": "uV",
+  "quality_refresh_seconds": 1,
+  "protocol": {
+    "raw_offsets": [
+      [
+        2,
+        5
+      ],
+      [
+        5,
+        8
+      ]
+    ],
+    "signed": true,
+    "endianness": "big",
+    "tail_high_nibble_hex": "C0",
+    "sequence_bits": 8,
+    "crc_verified": false,
+    "header_hex": "A0",
+    "sequence_offset": 1,
+    "frame_bytes": 33
+  },
+  "algorithm_versions": {
+    "packet_loss": "seq8-conservative-window-v1",
+    "saturation": "raw-adc-threshold-v1"
+  },
+  "verification_notes": {
+    "channel_mapping": "通道 0/1 左右耳归属待实机或接线资料确认",
+    "sample_rate": "实验负责人确认名义采样率为 250 Hz；尚未通过本机实测验证采样率和 BLE 批量到达行为",
+    "commands": "小写 b 为参考脚本原始模式候选命令；未验证时连接不自动发送",
+    "saturation": "24 位有符号范围 98% 为工程初值，待核对削顶及特殊状态码",
+    "uv_scale": "2026-11-18 按用户确认沿用旧系统 EEG_SCALE = 0.288486 / ADS_GAIN，ADS_GAIN = 12；每 ADC count 对应 0.0240405 μV。已启用波形及 CSV 微伏换算；原始 ADC 保留。本次未进行新的硬件标定。"
+  },
+  "inter_video_rest_seconds": 180,
+  "questions_per_block": 4,
+  "questions_per_round": 8,
+  "signal_quality": {
+    "algorithm_version": "signal-quality-heuristic-v1",
+    "window_seconds": 5,
+    "drift_window_seconds": 30,
+    "minimum_observation_seconds": 5,
+    "minimum_window_coverage_ratio": 0.9,
+    "jump_uv": 200,
+    "drift_uv": 200,
+    "flat_range_uv": 0.1,
+    "flat_min_seconds": 1,
+    "rms_ac_uv": 200
+  }
+}

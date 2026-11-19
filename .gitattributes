@@ -1,0 +1,15 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.mp4 binary
+
+# The eight deployed experiment videos are stored in Git LFS.
+materials/*/video.mp4 filter=lfs diff=lfs merge=lfs -text
+# Preserve the original material text bytes used by provenance checksums.
+materials/*/source/*_original.txt -text

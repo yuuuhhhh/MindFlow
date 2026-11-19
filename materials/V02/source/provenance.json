@@ -1,0 +1,54 @@
+{
+  "video_id": "V02",
+  "archive_name": "张嘉豪_生物学实验材料.zip",
+  "archive_sha256": "8bf413363d062cc80c49d8608f1d9c94e25e799826fd944d226835bce2f8bd35",
+  "archive_size_bytes": 813840718,
+  "original_member": "张嘉豪_生物学实验材料/01_生物和生物界的一般定义.mp4",
+  "original_member_crc32": "7ab72d70",
+  "output_path": "materials/V02/video.mp4",
+  "video_sha256": "27f02f828e833405006749db495f431d963932accd64553f30f2b88d4616c5fe",
+  "size_bytes": 813787583,
+  "byte_identical_to_archive_member": true,
+  "title": "生物和生物界的一般定义",
+  "discipline": "生物学",
+  "declared_duration_seconds": 660.2,
+  "actual_duration_seconds": 660.679,
+  "duration_difference_seconds": 0.479,
+  "codecs": [
+    "avc1",
+    "mp4a"
+  ],
+  "pause_seconds": [
+    69.24,
+    126.11,
+    193.27,
+    272.07,
+    346.18,
+    420.17,
+    490.23,
+    543.13,
+    610.29
+  ],
+  "question_count": 4,
+  "missing_segment_summaries": true,
+  "quiz_auxiliary_missing": [],
+  "content_changes": "No question wording/options/answer keys changed; option IDs normalized to A-D.",
+  "final_boundary_rule": "Actual media end; supplied final timestamp is not an intermediate pause.",
+  "source_documents": [
+    {
+      "file": "01_original.txt",
+      "original_name": "张嘉豪_生物学实验材料/02_视频基本信息.txt",
+      "source_encoding": "utf-8-sig"
+    },
+    {
+      "file": "02_original.txt",
+      "original_name": "张嘉豪_生物学实验材料/03_十个片段的暂停时间表.txt",
+      "source_encoding": "utf-8-sig"
+    },
+    {
+      "file": "03_original.txt",
+      "original_name": "张嘉豪_生物学实验材料/04_课后检测题及答案.txt",
+      "source_encoding": "utf-8-sig"
+    }
+  ]
+}

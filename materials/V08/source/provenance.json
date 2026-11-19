@@ -1,0 +1,147 @@
+{
+  "video_id": "V08",
+  "archive_name": "徐依扬_哲学思维与实践哲学实验材料.zip",
+  "archive_sha256": "6794d7b50843e34a5ef02460e486e1fb6e6d6b6ae843065d851d59dc8dba1848",
+  "archive_size_bytes": 87939389,
+  "original_video_sha256": "016ae6a745de8cfdb6622f20e21b27b90632b47a767d5b6156e2898c35c2c688",
+  "original_video_size_bytes": 88523529,
+  "source_documents": [
+    {
+      "original_member": "徐依扬_哲学思维与实践哲学实验材料/01_完整视频_例解趣味图形.mp4",
+      "original_member_crc32": "8bd1c249",
+      "original_size_bytes": 88523529,
+      "output_file": "extracted\\materials\\V08\\video.mp4",
+      "sha256": "016ae6a745de8cfdb6622f20e21b27b90632b47a767d5b6156e2898c35c2c688",
+      "source_encoding": null
+    },
+    {
+      "original_member": "徐依扬_哲学思维与实践哲学实验材料/02_视频基本信息.txt",
+      "original_member_crc32": "ca0f7097",
+      "original_size_bytes": 462,
+      "output_file": "normalized\\V08\\source\\02_original.txt",
+      "sha256": "bbd1cf0a6de52cfc7b4c078e959f7f04e3390406af0eeb40a4e70182caed6615",
+      "source_encoding": "utf-8-sig"
+    },
+    {
+      "original_member": "徐依扬_哲学思维与实践哲学实验材料/03_十个片段的暂停时间表.txt",
+      "original_member_crc32": "4c1e2f45",
+      "original_size_bytes": 1794,
+      "output_file": "normalized\\V08\\source\\03_original.txt",
+      "sha256": "26a4c1c565d87e89ae7a9eab9bc16a55775ed038fbe96605d558fe240f62bf7c",
+      "source_encoding": "utf-8-sig"
+    },
+    {
+      "original_member": "徐依扬_哲学思维与实践哲学实验材料/04_课后检测题及答案.txt",
+      "original_member_crc32": "948eff3b",
+      "original_size_bytes": 2554,
+      "output_file": "normalized\\V08\\source\\04_original.txt",
+      "sha256": "b8ca376e8e452aa47d758c2dc49cf04951930a26f1b19db8e5700ca71eeacd2b",
+      "source_encoding": "utf-8-sig"
+    }
+  ],
+  "zip_member_crc_checked": true,
+  "video_byte_identical_to_archive_member": true,
+  "title": "例解趣味图形（语境思维）",
+  "discipline": "哲学",
+  "actual_duration_seconds": 604.078,
+  "declared_duration_seconds": 604.08,
+  "segmentation_declared_end_seconds": 604.0,
+  "duration_difference_seconds": -0.002,
+  "codecs": [
+    "avc1",
+    "mp4a"
+  ],
+  "pause_seconds": [
+    69.9,
+    139.0,
+    195.8,
+    262.9,
+    327.8,
+    379.8,
+    430.6,
+    481.1,
+    551.1
+  ],
+  "question_count": 4,
+  "missing_segment_summaries": false,
+  "quiz_auxiliary_missing": [],
+  "question_reference_normalization": [
+    {
+      "question_id": "V08_Q01",
+      "source_reference_text": "约 02:19-04:22，鱼的大小例子及\"不能判断\"的结论。",
+      "all_source_reference_ranges_seconds": [
+        [
+          139.0,
+          262.0
+        ]
+      ],
+      "answer_time_seconds_policy": "Single supplied range retained; multiple non-contiguous ranges use null in single-range schema and all ranges remain in source_answer_time_ranges.",
+      "segment_indices_policy": "Derived by intersection of all supplied reference ranges with video segments.",
+      "segment_indices": [
+        3,
+        4
+      ]
+    },
+    {
+      "question_id": "V08_Q02",
+      "source_reference_text": "约 03:15-05:27，13/B符号的横竖语境分析。",
+      "all_source_reference_ranges_seconds": [
+        [
+          195.0,
+          327.0
+        ]
+      ],
+      "answer_time_seconds_policy": "Single supplied range retained; multiple non-contiguous ranges use null in single-range schema and all ranges remain in source_answer_time_ranges.",
+      "segment_indices_policy": "Derived by intersection of all supplied reference ranges with video segments.",
+      "segment_indices": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "question_id": "V08_Q03",
+      "source_reference_text": "约 08:01-09:11，公孙龙\"离坚白\"公案与通感修辞的辨析。",
+      "all_source_reference_ranges_seconds": [
+        [
+          481.0,
+          551.0
+        ]
+      ],
+      "answer_time_seconds_policy": "Single supplied range retained; multiple non-contiguous ranges use null in single-range schema and all ranges remain in source_answer_time_ranges.",
+      "segment_indices_policy": "Derived by intersection of all supplied reference ranges with video segments.",
+      "segment_indices": [
+        8,
+        9
+      ]
+    },
+    {
+      "question_id": "V08_Q04",
+      "source_reference_text": "约 09:11-10:04，三元函数式 Y=f(x,y,z) 与语境的定义。",
+      "all_source_reference_ranges_seconds": [
+        [
+          551.0,
+          604.0
+        ]
+      ],
+      "answer_time_seconds_policy": "Single supplied range retained; multiple non-contiguous ranges use null in single-range schema and all ranges remain in source_answer_time_ranges.",
+      "segment_indices_policy": "Derived by intersection of all supplied reference ranges with video segments.",
+      "segment_indices": [
+        9,
+        10
+      ]
+    }
+  ],
+  "normalization_changes": "Question prompts, option wording, answer keys and explanations copied exactly; formatting and IDs normalized.",
+  "final_boundary_rule": "Actual video end, without truncation to source rounded timestamp.",
+  "issues": [
+    {
+      "code": "source_end_times_disagree",
+      "severity": "informational",
+      "basic_info_seconds": 604.08,
+      "segmentation_table_seconds": 604.0,
+      "actual_duration_seconds": 604.078,
+      "action": "Use actual media end for final boundary; nine intermediate points unchanged."
+    }
+  ]
+}

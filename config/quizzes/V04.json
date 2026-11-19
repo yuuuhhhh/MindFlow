@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "video_id": "V04",
+  "quiz_version": "2026-11-17-v1",
+  "questions": [
+    {
+      "question_id": "V04_Q01",
+      "prompt": "根据视频列出的“十大古都”，以下哪一组的两座城市都在名单中？",
+      "options": [
+        {
+          "id": "A",
+          "text": "西安、扬州"
+        },
+        {
+          "id": "B",
+          "text": "洛阳、开封"
+        },
+        {
+          "id": "C",
+          "text": "南京、苏州"
+        },
+        {
+          "id": "D",
+          "text": "北京、泉州"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "视频列出的“十大古都”中同时有洛阳和开封。",
+      "answer_time_seconds": [
+        82,
+        97
+      ],
+      "segment_indices": [
+        2
+      ]
+    },
+    {
+      "question_id": "V04_Q02",
+      "prompt": "某座古城曾多次作为都城，累计建都时间较长。在本讲的评价框架中，这条信息最直接对应哪项标准？",
+      "options": [
+        {
+          "id": "A",
+          "text": "都城规模大"
+        },
+        {
+          "id": "B",
+          "text": "历史影响深"
+        },
+        {
+          "id": "C",
+          "text": "都城保存完整"
+        },
+        {
+          "id": "D",
+          "text": "建都时间长"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "建都的累计年数直接对应“建都时间长”。",
+      "answer_time_seconds": [
+        140,
+        150
+      ],
+      "segment_indices": [
+        3
+      ]
+    },
+    {
+      "question_id": "V04_Q03",
+      "prompt": "本讲用哪两项指标说明“都城规模大”？",
+      "options": [
+        {
+          "id": "A",
+          "text": "城区面积和城市人口"
+        },
+        {
+          "id": "B",
+          "text": "城区面积和建都年数"
+        },
+        {
+          "id": "C",
+          "text": "城市人口和建都次数"
+        },
+        {
+          "id": "D",
+          "text": "城墙高度和宫殿数量"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "视频用城区面积较大和城市人口较多说明都城规模。",
+      "answer_time_seconds": [
+        301,
+        339
+      ],
+      "segment_indices": [
+        6
+      ]
+    },
+    {
+      "question_id": "V04_Q04",
+      "prompt": "本讲用哪两条路线说明中国古都的名声如何传到海外？",
+      "options": [
+        {
+          "id": "A",
+          "text": "茶马古道与京杭大运河"
+        },
+        {
+          "id": "B",
+          "text": "京杭大运河与郑和下西洋航线"
+        },
+        {
+          "id": "C",
+          "text": "陆上丝绸之路与海上丝绸之路"
+        },
+        {
+          "id": "D",
+          "text": "秦直道与茶马古道"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "讲到古都的历史影响时，视频先后展示了陆上和海上丝绸之路的示意图。",
+      "answer_time_seconds": [
+        440,
+        453
+      ],
+      "segment_indices": [
+        8,
+        9
+      ]
+    }
+  ]
+}

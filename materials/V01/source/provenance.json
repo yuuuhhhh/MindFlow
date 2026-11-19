@@ -1,0 +1,162 @@
+{
+  "video_id": "V01",
+  "archive_name": "尚翌_具身认知实验材料.zip",
+  "archive_sha256": "136ede8ceab44ec4fd2cfc9ce47c25905e2b908572b155ed2e67caee961aaef8",
+  "archive_size_bytes": 1247671271,
+  "source_documents": [
+    {
+      "file": "01_original.txt",
+      "original_name": "尚翌_具身认知实验材料/02_视频基本信息.txt",
+      "source_encoding": "utf-8-sig",
+      "size_bytes": 518,
+      "sha256": "bacdb76542b71b97a9d94d975579f1debb3e1b55749dc77a6833819c43f5e6f1",
+      "member_crc32": "05fa95fc",
+      "byte_identical_to_archive_member": true
+    },
+    {
+      "file": "02_original.txt",
+      "original_name": "尚翌_具身认知实验材料/03_十个片段的暂停时间表.txt",
+      "source_encoding": "utf-8-sig",
+      "size_bytes": 667,
+      "sha256": "b63aa3c6ab24f74e816d6d97c1886a65358bf559ef33911c1dcc9a2a4ab60173",
+      "member_crc32": "1b3dd616",
+      "byte_identical_to_archive_member": true
+    },
+    {
+      "file": "03_original.txt",
+      "original_name": "尚翌_具身认知实验材料/04_课后检测题及答案.txt",
+      "source_encoding": "utf-8-sig",
+      "size_bytes": 1692,
+      "sha256": "66d7795b52c4473abb47b3795d2d4b981ae85eaae9ee50ece1267e5ee79d13e9",
+      "member_crc32": "166a26e1",
+      "byte_identical_to_archive_member": true
+    }
+  ],
+  "video_member": {
+    "name": "尚翌_具身认知实验材料/01_完整视频_具身认知.mp4",
+    "size_bytes": 1279570197,
+    "member_crc32": "36a0ff3c",
+    "extracted_by_this_script": false
+  },
+  "text_members_crc_checked": true,
+  "source_text_bytes_preserved": true,
+  "parser_newlines": "Empty lines and CR sequences normalized in parser only; original TXT bytes retained.",
+  "source_fields": {
+    "视频标题": "具身认知：谁说情绪是主观的？",
+    "学科": "心理学",
+    "实际时长": "10分21秒（621秒）",
+    "来源链接": "https://www.icourse163.org/learn/NJU-1001573001?tid=1488148453#/learn/content?type=detail&id=1278714646&sm=1",
+    "提交人": "尚翌",
+    "来源课程": "心理学",
+    "开课学校": "南京大学",
+    "授课教师": "陈昌凯",
+    "视频文件": "01_完整视频_具身认知.mp4",
+    "视频格式": "MP4",
+    "视频编码": "H.264（AVC）",
+    "音频编码": "AAC",
+    "分辨率": "2558 ×1528"
+  },
+  "stated_duration_seconds": 621.0,
+  "supplied_segment_rows": [
+    {
+      "segment_index": 1,
+      "start_seconds": 0.0,
+      "end_seconds": 57.0,
+      "duration_seconds": 57.0
+    },
+    {
+      "segment_index": 2,
+      "start_seconds": 57.0,
+      "end_seconds": 118.0,
+      "duration_seconds": 61.0
+    },
+    {
+      "segment_index": 3,
+      "start_seconds": 118.0,
+      "end_seconds": 178.0,
+      "duration_seconds": 60.0
+    },
+    {
+      "segment_index": 4,
+      "start_seconds": 178.0,
+      "end_seconds": 243.0,
+      "duration_seconds": 65.0
+    },
+    {
+      "segment_index": 5,
+      "start_seconds": 243.0,
+      "end_seconds": 310.0,
+      "duration_seconds": 67.0
+    },
+    {
+      "segment_index": 6,
+      "start_seconds": 310.0,
+      "end_seconds": 360.0,
+      "duration_seconds": 50.0
+    },
+    {
+      "segment_index": 7,
+      "start_seconds": 360.0,
+      "end_seconds": 420.0,
+      "duration_seconds": 60.0
+    },
+    {
+      "segment_index": 8,
+      "start_seconds": 420.0,
+      "end_seconds": 486.0,
+      "duration_seconds": 66.0
+    },
+    {
+      "segment_index": 9,
+      "start_seconds": 486.0,
+      "end_seconds": 564.0,
+      "duration_seconds": 78.0
+    },
+    {
+      "segment_index": 10,
+      "start_seconds": 564.0,
+      "end_seconds": 621.0,
+      "duration_seconds": 57.0
+    }
+  ],
+  "segment_summaries_supplied": false,
+  "final_boundary_rule": "Actual media end; nine supplied intermediate pause positions are unchanged.",
+  "academic_content_verification": "Transcribed as supplied; no independent factual validation.",
+  "original_video_sha256": "a269296b480ed227620b745f49ced1507eab7f92abdff9ce74a046f671fe1fba",
+  "media_inspection": {
+    "source": "Root task FFmpeg and MP4 probe of CRC-verified extracted archive video",
+    "width": 2558,
+    "height": 1518,
+    "frame_rate": 30,
+    "duration_seconds": 621.3759791666666,
+    "video_codec": "h264",
+    "profile": "Main",
+    "pixel_format": "yuv420p",
+    "scan_type": "progressive",
+    "sample_aspect_ratio": "1:1",
+    "audio_codec": "aac",
+    "audio_profile": "LC",
+    "audio_sample_rate_hz": 48000,
+    "audio_channels": 2
+  },
+  "source_metadata_differences": [
+    {
+      "field": "resolution",
+      "stated": "2558 ×1528",
+      "measured": "2558 ×1518",
+      "resolution": "Use actual encoded dimensions without rescaling."
+    },
+    {
+      "field": "duration_seconds",
+      "stated": 621.0,
+      "measured": 621.3759791666666,
+      "resolution": "Retain video tail and all nine supplied pauses; end trial 10 at actual EOF."
+    }
+  ],
+  "effective_final_segment": {
+    "segment_index": 10,
+    "start_seconds": 564.0,
+    "end_seconds": 621.3759791666666,
+    "duration_seconds": 57.37597916666664
+  }
+}

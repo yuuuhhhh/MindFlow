@@ -1,0 +1,559 @@
+{
+  "library_version": "2026-11-19-eight-topics-v03-solar-qsv17-v1",
+  "user_confirmed_question_count": 4,
+  "source_archive_count": 8,
+  "video_count": 8,
+  "total_question_count": 32,
+  "total_intermediate_pauses": 72,
+  "no_video_transcoding": false,
+  "raw_archives_retained": true,
+  "source_video_bytes": 3534856128,
+  "deployed_video_bytes": 1229406351,
+  "saved_bytes": 2305449777,
+  "saved_percent": 65.22046990083325,
+  "materials": [
+    {
+      "video_id": "V01",
+      "title": "具身认知：谁说情绪是主观的？",
+      "discipline": "心理学",
+      "path": "materials/V01/video.mp4",
+      "archive_name": "尚翌_具身认知实验材料.zip",
+      "archive_sha256": "136ede8ceab44ec4fd2cfc9ce47c25905e2b908572b155ed2e67caee961aaef8",
+      "original_video_sha256": "a269296b480ed227620b745f49ced1507eab7f92abdff9ce74a046f671fe1fba",
+      "original_video_bytes": 1279570197,
+      "video_sha256": "04b01ee79abb416a50c71bbb14d689e2d030a00d3a1801fc94ab5706e338d607",
+      "size_bytes": 296990219,
+      "actual_duration_seconds": 621.376,
+      "original_duration_seconds": 621.3759791666666,
+      "pause_seconds": [
+        57.0,
+        118.0,
+        178.0,
+        243.0,
+        310.0,
+        360.0,
+        420.0,
+        486.0,
+        564.0
+      ],
+      "question_count": 4,
+      "codecs": [
+        "avc1",
+        "mp4a"
+      ],
+      "byte_identical_to_archive_member": false,
+      "transcoded": true,
+      "processing_record": "materials/V01/processing.json",
+      "source_record": "materials/V01/source/provenance.json",
+      "source_documents": [
+        {
+          "file": "01_original.txt",
+          "original_name": "尚翌_具身认知实验材料/02_视频基本信息.txt",
+          "source_encoding": "utf-8-sig",
+          "size_bytes": 518,
+          "sha256": "bacdb76542b71b97a9d94d975579f1debb3e1b55749dc77a6833819c43f5e6f1",
+          "member_crc32": "05fa95fc",
+          "byte_identical_to_archive_member": true
+        },
+        {
+          "file": "02_original.txt",
+          "original_name": "尚翌_具身认知实验材料/03_十个片段的暂停时间表.txt",
+          "source_encoding": "utf-8-sig",
+          "size_bytes": 667,
+          "sha256": "b63aa3c6ab24f74e816d6d97c1886a65358bf559ef33911c1dcc9a2a4ab60173",
+          "member_crc32": "1b3dd616",
+          "byte_identical_to_archive_member": true
+        },
+        {
+          "file": "03_original.txt",
+          "original_name": "尚翌_具身认知实验材料/04_课后检测题及答案.txt",
+          "source_encoding": "utf-8-sig",
+          "size_bytes": 1692,
+          "sha256": "66d7795b52c4473abb47b3795d2d4b981ae85eaae9ee50ece1267e5ee79d13e9",
+          "member_crc32": "166a26e1",
+          "byte_identical_to_archive_member": true
+        }
+      ],
+      "missing_segment_summaries": true,
+      "quiz_auxiliary_missing": [],
+      "final_boundary_rule": "New material: 9 supplied intermediate boundaries; last segment ends at actual media EOF."
+    },
+    {
+      "video_id": "V02",
+      "title": "生物和生物界的一般定义",
+      "discipline": "生物学",
+      "path": "materials/V02/video.mp4",
+      "archive_name": "张嘉豪_生物学实验材料.zip",
+      "archive_sha256": "8bf413363d062cc80c49d8608f1d9c94e25e799826fd944d226835bce2f8bd35",
+      "original_video_sha256": "27f02f828e833405006749db495f431d963932accd64553f30f2b88d4616c5fe",
+      "original_video_bytes": 813787583,
+      "video_sha256": "05fcf0a122dcf8c6f0fbfdc248f308915f1bca7a0a7fb7e992ccbce217fb0bd3",
+      "size_bytes": 183906788,
+      "actual_duration_seconds": 660.679,
+      "original_duration_seconds": 660.679,
+      "pause_seconds": [
+        69.24,
+        126.11,
+        193.27,
+        272.07,
+        346.18,
+        420.17,
+        490.23,
+        543.13,
+        610.29
+      ],
+      "question_count": 4,
+      "codecs": [
+        "avc1",
+        "mp4a"
+      ],
+      "byte_identical_to_archive_member": false,
+      "transcoded": true,
+      "processing_record": "materials/V02/processing.json",
+      "source_record": "materials/V02/source/provenance.json",
+      "source_documents": [
+        {
+          "file": "01_original.txt",
+          "original_name": "张嘉豪_生物学实验材料/02_视频基本信息.txt",
+          "source_encoding": "utf-8-sig"
+        },
+        {
+          "file": "02_original.txt",
+          "original_name": "张嘉豪_生物学实验材料/03_十个片段的暂停时间表.txt",
+          "source_encoding": "utf-8-sig"
+        },
+        {
+          "file": "03_original.txt",
+          "original_name": "张嘉豪_生物学实验材料/04_课后检测题及答案.txt",
+          "source_encoding": "utf-8-sig"
+        }
+      ],
+      "missing_segment_summaries": true,
+      "quiz_auxiliary_missing": [],
+      "final_boundary_rule": "Actual media end; intermediate pause positions are unchanged."
+    },
+    {
+      "video_id": "V03",
+      "title": "太阳系概括",
+      "discipline": "天文学",
+      "path": "materials/V03/video.mp4",
+      "archive_name": "李昊然_天文学实验材料_太阳系概括.zip",
+      "archive_sha256": "f9b4d14632430cffbfff8b14cbc1ee6358ff9f884473ccd45ecb037254bd4caa",
+      "original_video_sha256": "0c9036da72e0bc169e2c826b08fe58dc6666e32d886f8f954cce52d04aade655",
+      "original_video_bytes": 1014625642,
+      "video_sha256": "2b5c00ace14bc137d0342c21b5c310c45e66e2c6a1f6eb8113e1cbe3fdd50674",
+      "size_bytes": 321636638,
+      "actual_duration_seconds": 836.5,
+      "original_duration_seconds": 836.501,
+      "pause_seconds": [
+        75.0,
+        150.0,
+        262.0,
+        324.0,
+        384.0,
+        479.0,
+        542.0,
+        614.0,
+        734.0
+      ],
+      "question_count": 4,
+      "codecs": [
+        "avc1",
+        "mp4a"
+      ],
+      "byte_identical_to_archive_member": false,
+      "transcoded": true,
+      "processing_record": "materials/V03/processing.json",
+      "source_record": "materials/V03/source/provenance.json",
+      "source_documents": [
+        {
+          "file": "01_original.txt",
+          "original_name": "李昊然_天文学实验材料_太阳系概括/基本信息.txt",
+          "source_encoding": "utf-8-sig",
+          "size_bytes": 387,
+          "sha256": "fdcb633125b9b4dcfa56d7f5288baa23a1c203a6a2ae3027653d85f7d2008d00",
+          "member_crc32": "74db7726",
+          "byte_identical_to_archive_member": true
+        },
+        {
+          "file": "02_original.txt",
+          "original_name": "李昊然_天文学实验材料_太阳系概括/暂停.txt",
+          "source_encoding": "utf-8-sig",
+          "size_bytes": 529,
+          "sha256": "12e58e4e9c7b7e194e0f1f84e8dfb03b35243bc8fcfa64353c32095f41d61b2e",
+          "member_crc32": "6c5174af",
+          "byte_identical_to_archive_member": true
+        },
+        {
+          "file": "03_original.txt",
+          "original_name": "李昊然_天文学实验材料_太阳系概括/问题.txt",
+          "source_encoding": "utf-8-sig",
+          "size_bytes": 576,
+          "sha256": "0651d2ed1ec8fd4cf5adb4317917438177340a48fcb8d6978809196d66bf29ee",
+          "member_crc32": "45844b01",
+          "byte_identical_to_archive_member": true
+        }
+      ],
+      "missing_segment_summaries": true,
+      "quiz_auxiliary_missing": [
+        {
+          "question_id": "V03_Q01",
+          "fields": [
+            "explanation",
+            "answer_time_seconds",
+            "segment_indices"
+          ]
+        },
+        {
+          "question_id": "V03_Q02",
+          "fields": [
+            "explanation",
+            "answer_time_seconds",
+            "segment_indices"
+          ]
+        },
+        {
+          "question_id": "V03_Q03",
+          "fields": [
+            "explanation",
+            "answer_time_seconds",
+            "segment_indices"
+          ]
+        },
+        {
+          "question_id": "V03_Q04",
+          "fields": [
+            "explanation",
+            "answer_time_seconds",
+            "segment_indices"
+          ]
+        }
+      ],
+      "final_boundary_rule": "New supplied intermediate boundaries; final segment begins at 734 s and ends at actual media EOF."
+    },
+    {
+      "video_id": "V04",
+      "title": "大古都",
+      "discipline": "历史学（中国通史）",
+      "path": "materials/V04/video.mp4",
+      "archive_name": "杨启跃_大古都实验材料(1).zip",
+      "archive_sha256": "448d7d6ee5e6f4377dd0cc4c19dcd46efa4820b186b32eba913accd026c915e3",
+      "original_video_sha256": "87389f55671af7607e7594a3ba7920f4e56032a521e08e2376cf6a5040cdd328",
+      "original_video_bytes": 82760343,
+      "video_sha256": "87389f55671af7607e7594a3ba7920f4e56032a521e08e2376cf6a5040cdd328",
+      "size_bytes": 82760343,
+      "actual_duration_seconds": 550.221,
+      "original_duration_seconds": 550.221,
+      "pause_seconds": [
+        54.36,
+        121.32,
+        177.92,
+        232.16,
+        290.72,
+        350.12,
+        406.96,
+        452.88,
+        497.96
+      ],
+      "question_count": 4,
+      "codecs": [
+        "avc1",
+        "mp4a",
+        "tx3g"
+      ],
+      "byte_identical_to_archive_member": true,
+      "transcoded": false,
+      "processing_record": null,
+      "source_record": "materials/V04/source/provenance.json",
+      "source_documents": [
+        {
+          "file": "01_original.txt",
+          "original_name": "杨启跃_大古都实验材料/02_视频基本信息.txt",
+          "source_encoding": "utf-8-sig"
+        },
+        {
+          "file": "02_original.txt",
+          "original_name": "杨启跃_大古都实验材料/03_十个片段的暂停时间表.txt",
+          "source_encoding": "utf-8-sig"
+        },
+        {
+          "file": "03_original.txt",
+          "original_name": "杨启跃_大古都实验材料/04_课后检测题及答案.txt",
+          "source_encoding": "utf-8-sig"
+        }
+      ],
+      "missing_segment_summaries": true,
+      "quiz_auxiliary_missing": [],
+      "final_boundary_rule": "Actual media end; intermediate pause positions are unchanged."
+    },
+    {
+      "video_id": "V05",
+      "title": "什么是社会化？",
+      "discipline": "社会学",
+      "path": "materials/V05/video.mp4",
+      "archive_name": "蔡安苒_社会学实验材料.zip",
+      "archive_sha256": "9af588c6d514a1c9f60abb4e64edbe20ca6de807fa7003a44f31c6c0382b7be4",
+      "original_video_sha256": "5810db097e57a1ec4ef2774f9d5ad48670bcc2088638b2e7a3dd4f620cd49ac2",
+      "original_video_bytes": 152838106,
+      "video_sha256": "5810db097e57a1ec4ef2774f9d5ad48670bcc2088638b2e7a3dd4f620cd49ac2",
+      "size_bytes": 152838106,
+      "actual_duration_seconds": 613.718,
+      "original_duration_seconds": 613.718,
+      "pause_seconds": [
+        62.6,
+        116.5,
+        180.3,
+        243.2,
+        308.0,
+        378.0,
+        437.5,
+        504.1,
+        557.0
+      ],
+      "question_count": 4,
+      "codecs": [
+        "avc1",
+        "mp4a"
+      ],
+      "byte_identical_to_archive_member": true,
+      "transcoded": false,
+      "processing_record": null,
+      "source_record": "materials/V05/source/provenance.json",
+      "source_documents": [
+        {
+          "file": "01_original.txt",
+          "original_name": "蔡安苒_社会学实验材料/02_视频基本信息.txt",
+          "source_encoding": "utf-8-sig"
+        },
+        {
+          "file": "02_original.txt",
+          "original_name": "蔡安苒_社会学实验材料/03_十个片段的暂停时间表.txt",
+          "source_encoding": "utf-8-sig"
+        },
+        {
+          "file": "03_original.txt",
+          "original_name": "蔡安苒_社会学实验材料/04_课后检测题及答案.txt",
+          "source_encoding": "utf-8-sig"
+        }
+      ],
+      "missing_segment_summaries": true,
+      "quiz_auxiliary_missing": [],
+      "final_boundary_rule": "Actual media end; intermediate pause positions are unchanged."
+    },
+    {
+      "video_id": "V06",
+      "title": "经济地理学的概念与内涵",
+      "discipline": "地理学（经济地理学）",
+      "path": "materials/V06/video.mp4",
+      "archive_name": "钟雨函_经济地理学实验材料.zip",
+      "archive_sha256": "ef469e0fee37cfbe7db83455682117685b63feafa97643f47e87a2e88def03ff",
+      "original_video_sha256": "e3c41c60bafd20bfa93586c3581d644b85136945974f6cf54c778abbe3807605",
+      "original_video_bytes": 43739912,
+      "video_sha256": "e3c41c60bafd20bfa93586c3581d644b85136945974f6cf54c778abbe3807605",
+      "size_bytes": 43739912,
+      "actual_duration_seconds": 616.48,
+      "original_duration_seconds": 616.48,
+      "pause_seconds": [
+        58.53,
+        124.97,
+        187.19,
+        249.59,
+        305.7,
+        367.13,
+        418.14,
+        486.5,
+        549.32
+      ],
+      "question_count": 4,
+      "codecs": [
+        "avc1",
+        "mp4a"
+      ],
+      "byte_identical_to_archive_member": true,
+      "transcoded": false,
+      "processing_record": null,
+      "source_record": "materials/V06/source/provenance.json",
+      "source_documents": [
+        {
+          "file": "01_original.txt",
+          "original_name": "钟雨函_经济地理学实验材料/02_视频基本信息.txt",
+          "source_encoding": "utf-8-sig"
+        },
+        {
+          "file": "02_original.txt",
+          "original_name": "钟雨函_经济地理学实验材料/03_十个片段的暂停时间表.txt",
+          "source_encoding": "utf-8-sig"
+        },
+        {
+          "file": "03_original.txt",
+          "original_name": "钟雨函_经济地理学实验材料/04_课后检测题及答案.txt",
+          "source_encoding": "utf-8-sig"
+        }
+      ],
+      "missing_segment_summaries": true,
+      "quiz_auxiliary_missing": [],
+      "final_boundary_rule": "Actual media end; intermediate pause positions are unchanged."
+    },
+    {
+      "video_id": "V07",
+      "title": "批判性思维与论证评价",
+      "discipline": "逻辑学",
+      "path": "materials/V07/video.mp4",
+      "archive_name": "梁轩华_逻辑学实验材料.zip",
+      "archive_sha256": "a1f19ba1a3e62397f1cee696872e2e3c727c254ad75abd636b2b1746ad541447",
+      "original_video_sha256": "3a11f0df935f394588666291973f5ee60d2b061d8297aaf5519ecb9085aac2b2",
+      "original_video_bytes": 59010816,
+      "video_sha256": "3a11f0df935f394588666291973f5ee60d2b061d8297aaf5519ecb9085aac2b2",
+      "size_bytes": 59010816,
+      "actual_duration_seconds": 600.021333,
+      "original_duration_seconds": 600.021333,
+      "pause_seconds": [
+        51.79,
+        113.98,
+        179.67,
+        227.5,
+        284.45,
+        348.59,
+        414.18,
+        465.8,
+        530.35
+      ],
+      "question_count": 4,
+      "codecs": [
+        "avc1",
+        "mp4a"
+      ],
+      "byte_identical_to_archive_member": true,
+      "transcoded": false,
+      "processing_record": null,
+      "source_record": "materials/V07/source/provenance.json",
+      "source_documents": [
+        {
+          "original_member": "梁轩华_逻辑学实验材料/01_完整视频_批判性思维与论证评价.mp4",
+          "original_member_crc32": "c63ff20e",
+          "original_size_bytes": 59010816,
+          "output_file": "extracted\\materials\\V07\\video.mp4",
+          "sha256": "3a11f0df935f394588666291973f5ee60d2b061d8297aaf5519ecb9085aac2b2",
+          "source_encoding": null
+        },
+        {
+          "original_member": "梁轩华_逻辑学实验材料/02_视频基本信息.txt",
+          "original_member_crc32": "65d63cb1",
+          "original_size_bytes": 562,
+          "output_file": "normalized\\V07\\source\\02_original.txt",
+          "sha256": "a3cba1fd366a1e6b56d7f5c346e90967d0610382ef94ff9779d9ba0304dc319c",
+          "source_encoding": "utf-8-sig"
+        },
+        {
+          "original_member": "梁轩华_逻辑学实验材料/03_十个片段的暂停时间表.txt",
+          "original_member_crc32": "d8a4ce2a",
+          "original_size_bytes": 667,
+          "output_file": "normalized\\V07\\source\\03_original.txt",
+          "sha256": "5fe6504f57dedbdeb0f8c2965be89fe512db19c931b773a74416801653fc85af",
+          "source_encoding": "utf-8-sig"
+        },
+        {
+          "original_member": "梁轩华_逻辑学实验材料/04_课后检测题及答案.txt",
+          "original_member_crc32": "f383c62b",
+          "original_size_bytes": 3464,
+          "output_file": "normalized\\V07\\source\\04_original.txt",
+          "sha256": "31e576468a23a05c2f677684c05a2d0b25ca10d1e108d2bc8b585679f92f86d9",
+          "source_encoding": "utf-8-sig"
+        }
+      ],
+      "missing_segment_summaries": true,
+      "quiz_auxiliary_missing": [
+        {
+          "question_id": "V07_Q01",
+          "fields": [
+            "answer_time_seconds"
+          ]
+        },
+        {
+          "question_id": "V07_Q03",
+          "fields": [
+            "answer_time_seconds"
+          ]
+        },
+        {
+          "question_id": "V07_Q04",
+          "fields": [
+            "answer_time_seconds"
+          ]
+        }
+      ],
+      "final_boundary_rule": "Actual media end; intermediate pause positions are unchanged."
+    },
+    {
+      "video_id": "V08",
+      "title": "例解趣味图形（语境思维）",
+      "discipline": "哲学",
+      "path": "materials/V08/video.mp4",
+      "archive_name": "徐依扬_哲学思维与实践哲学实验材料.zip",
+      "archive_sha256": "6794d7b50843e34a5ef02460e486e1fb6e6d6b6ae843065d851d59dc8dba1848",
+      "original_video_sha256": "016ae6a745de8cfdb6622f20e21b27b90632b47a767d5b6156e2898c35c2c688",
+      "original_video_bytes": 88523529,
+      "video_sha256": "016ae6a745de8cfdb6622f20e21b27b90632b47a767d5b6156e2898c35c2c688",
+      "size_bytes": 88523529,
+      "actual_duration_seconds": 604.078,
+      "original_duration_seconds": 604.078,
+      "pause_seconds": [
+        69.9,
+        139.0,
+        195.8,
+        262.9,
+        327.8,
+        379.8,
+        430.6,
+        481.1,
+        551.1
+      ],
+      "question_count": 4,
+      "codecs": [
+        "avc1",
+        "mp4a"
+      ],
+      "byte_identical_to_archive_member": true,
+      "transcoded": false,
+      "processing_record": null,
+      "source_record": "materials/V08/source/provenance.json",
+      "source_documents": [
+        {
+          "original_member": "徐依扬_哲学思维与实践哲学实验材料/01_完整视频_例解趣味图形.mp4",
+          "original_member_crc32": "8bd1c249",
+          "original_size_bytes": 88523529,
+          "output_file": "extracted\\materials\\V08\\video.mp4",
+          "sha256": "016ae6a745de8cfdb6622f20e21b27b90632b47a767d5b6156e2898c35c2c688",
+          "source_encoding": null
+        },
+        {
+          "original_member": "徐依扬_哲学思维与实践哲学实验材料/02_视频基本信息.txt",
+          "original_member_crc32": "ca0f7097",
+          "original_size_bytes": 462,
+          "output_file": "normalized\\V08\\source\\02_original.txt",
+          "sha256": "bbd1cf0a6de52cfc7b4c078e959f7f04e3390406af0eeb40a4e70182caed6615",
+          "source_encoding": "utf-8-sig"
+        },
+        {
+          "original_member": "徐依扬_哲学思维与实践哲学实验材料/03_十个片段的暂停时间表.txt",
+          "original_member_crc32": "4c1e2f45",
+          "original_size_bytes": 1794,
+          "output_file": "normalized\\V08\\source\\03_original.txt",
+          "sha256": "26a4c1c565d87e89ae7a9eab9bc16a55775ed038fbe96605d558fe240f62bf7c",
+          "source_encoding": "utf-8-sig"
+        },
+        {
+          "original_member": "徐依扬_哲学思维与实践哲学实验材料/04_课后检测题及答案.txt",
+          "original_member_crc32": "948eff3b",
+          "original_size_bytes": 2554,
+          "output_file": "normalized\\V08\\source\\04_original.txt",
+          "sha256": "b8ca376e8e452aa47d758c2dc49cf04951930a26f1b19db8e5700ca71eeacd2b",
+          "source_encoding": "utf-8-sig"
+        }
+      ],
+      "missing_segment_summaries": false,
+      "quiz_auxiliary_missing": [],
+      "final_boundary_rule": "Actual media end; intermediate pause positions are unchanged."
+    }
+  ]
+}

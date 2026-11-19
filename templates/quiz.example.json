@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "video_id": "V01",
+  "quiz_version": "1.0",
+  "questions": [
+    {
+      "question_id": "V01_Q01",
+      "prompt": "替换为第1题题干",
+      "options": [
+        {
+          "id": "A",
+          "text": "替换为选项A"
+        },
+        {
+          "id": "B",
+          "text": "替换为选项B"
+        },
+        {
+          "id": "C",
+          "text": "替换为选项C"
+        },
+        {
+          "id": "D",
+          "text": "替换为选项D"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "替换为答案依据，只用于离线核对，不显示给被试。",
+      "answer_time_seconds": [
+        10.0,
+        25.0
+      ],
+      "segment_indices": [
+        1
+      ]
+    },
+    {
+      "question_id": "V01_Q02",
+      "prompt": "替换为第2题题干",
+      "options": [
+        {
+          "id": "A",
+          "text": "替换为选项A"
+        },
+        {
+          "id": "B",
+          "text": "替换为选项B"
+        },
+        {
+          "id": "C",
+          "text": "替换为选项C"
+        },
+        {
+          "id": "D",
+          "text": "替换为选项D"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "替换为答案依据。",
+      "answer_time_seconds": [
+        130.0,
+        150.0
+      ],
+      "segment_indices": [
+        3
+      ]
+    },
+    {
+      "question_id": "V01_Q03",
+      "prompt": "替换为第3题题干",
+      "options": [
+        {
+          "id": "A",
+          "text": "替换为选项A"
+        },
+        {
+          "id": "B",
+          "text": "替换为选项B"
+        },
+        {
+          "id": "C",
+          "text": "替换为选项C"
+        },
+        {
+          "id": "D",
+          "text": "替换为选项D"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "替换为答案依据。",
+      "answer_time_seconds": [
+        250.0,
+        270.0
+      ],
+      "segment_indices": [
+        5
+      ]
+    },
+    {
+      "question_id": "V01_Q04",
+      "prompt": "替换为第4题题干",
+      "options": [
+        {
+          "id": "A",
+          "text": "替换为选项A"
+        },
+        {
+          "id": "B",
+          "text": "替换为选项B"
+        },
+        {
+          "id": "C",
+          "text": "替换为选项C"
+        },
+        {
+          "id": "D",
+          "text": "替换为选项D"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "替换为答案依据。",
+      "answer_time_seconds": [
+        380.0,
+        400.0
+      ],
+      "segment_indices": [
+        7
+      ]
+    }
+  ]
+}
