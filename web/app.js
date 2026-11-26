@@ -46,10 +46,28 @@
     if(!response.ok||result.ok===false)throw new Error(errorText(result.error||result.message||"操作失败"));
     return result;
   }
+  // Older cached home pages may predate the countdown element.
+  let restingCountdown=$("#resting-countdown");
+  if(!restingCountdown){
+    restingCountdown=document.createElement("div");
+    restingCountdown.id="resting-countdown";
+    restingCountdown.hidden=true;
+    restingCountdown.setAttribute("role","timer");
+    restingCountdown.setAttribute("aria-label","睁眼静息剩余时间");
+    restingCountdown.innerHTML='<span><strong id="resting-seconds">30</strong> 秒</span>';
+    document.body.prepend(restingCountdown);
+  }
+  let restingDeadline=0, restingTimer=null;
+  function updateRestingCountdown(){
+    const seconds=Math.max(0,Math.ceil((restingDeadline-performance.now())/1000));
+    const number=$("#resting-seconds");
+    if(number.textContent!==String(seconds))number.textContent=String(seconds);
+  }
   function acceptState(next){
     if(!next||typeof next!=="object")return;
     if(typeof next.state_monotonic_ns==="number"){if(next.state_monotonic_ns<latestStateTime)return;latestStateTime=next.state_monotonic_ns;}
     state=next;
+    if(next.session?.stage==="baseline")restingDeadline=performance.now()+1000*next.session.baseline_remaining_seconds;
     const key=JSON.stringify(array(state.media_catalog).map(v=>[v.video_id,v.size_bytes,v.mtime_ns,v.ctime_ns,v.sha256,v.duration_seconds,v.url]));
     if(key!==catalogKey){catalogKey=key;probeComplete=false;probeErrors=[];preflight=null;if(!activeSession()&&renderedKey==="registration")renderedKey="";}
     if(isPendingFailure()&&currentVideo&&!currentVideo.paused)currentVideo.pause();
@@ -59,6 +77,20 @@
   function render(){
     if(!state)return;
     const s=state.session,active=activeSession(),terminal=s&&terminalStatuses.has(s.status)&&dismissedSession!==s.session_id,readonly=active&&!controller(),stage=s?.stage;
+    const counting=active&&s.status==="recording"&&stage==="baseline"&&!isPendingFailure();
+    restingCountdown.hidden=!counting;
+    document.body.classList.toggle("resting-only",counting);
+    if(counting){
+      if(restingTimer===null){
+        closeProbe();detachVideo();resetWaves();renderedKey="";
+        $("#main-content").replaceChildren();
+        window.scrollTo(0,0);
+        restingTimer=setInterval(updateRestingCountdown,150);
+      }
+      updateRestingCountdown();
+      return;
+    }
+    if(restingTimer!==null){clearInterval(restingTimer);restingTimer=null;}
     const view=readonly?"readonly":terminal?"terminal":!active?"registration":s.status==="saving"?"saving":baselineView()?"baseline":videoStages.has(stage)?"video":stage==="quiz"?"quiz":stage==="inter_video_rest"?"rest":"waiting";
     document.body.classList.toggle("experiment-active",active);
     document.body.classList.toggle("baseline-active",active&&baselineView());
@@ -188,20 +220,36 @@
     if(starting||$("#start-button")?.disabled)return;const payload={...identityPayload(),plan_id:preflight.plan_id,request_id:startRequestId,audio_confirmed:draft.audio_confirmed,confirm_retry:draft.confirm_retry};
     starting=true;clearNotice();updateRegistration();try{await synchronizeClock();await api("start",payload);dismissedSession=null;}catch(e){notice(e.message);}finally{starting=false;if(!activeSession())updateRegistration();}
   }
+  let waveMode="filtered", waveWindow=30, waveStart=0, autoFit=true;
+  function waveValue(sample,ch){return sample[(waveMode==="filtered"?"filtered_":"channel_")+ch];}
   function renderBaseline(){
+    waveMode="filtered";waveWindow=30;waveStart=0;autoFit=true;
     const b=currentBlock(),attempt=currentBaseline();
     waveBlockId=b?.block_id||null;waveAttemptId=attempt?.baseline_attempt_id||null;waveformUnit=state.config?.uv_verified?"µV":"ADC counts";
-    waveHalfRange=state.config?.uv_verified?200:200000;waveCenters=[0,0];baselineRequest=null;
+    waveHalfRange=5000;waveCenters=[0,0];baselineRequest=null;
     $("#main-content").innerHTML='<section class="card phase-card baseline-card"><div class="phase-header"><div><h2>睁眼静息 · 信号检查</h2><p class="subtitle">视频 '+esc(b?.block_order)+' / 2 · '+esc(b?.video?.title||b?.video?.video_id)+' · 第 '+esc(attempt?.attempt_number||1)+' 次静息</p></div><span id="baseline-phase-badge" class="phase-badge">正在连续记录</span></div>'+
       '<div class="baseline-compact"><div><p class="baseline-instruction">'+esc(state.config?.baseline_instruction||"请保持睁眼，安静静息30秒。")+'</p><p id="baseline-status-note" class="subtitle">满 30 秒后保留波形，确认后再进入视频。</p></div><div class="countdown"><span id="baseline-seconds">30</span><small>秒</small></div></div>'+
-      '<div class="baseline-waves"><div class="wave-controls"><label for="wave-range">固定纵轴 <select id="wave-range" aria-label="波形纵轴半幅范围">'+[50,100,200,500,1000,5000,200000].map(value=>'<option value="'+value+'" '+(value===waveHalfRange?'selected':'')+'>±'+value+' '+waveformUnit+'</option>').join('')+'</select></label><button id="wave-center" class="button secondary">手动居中</button><button id="wave-zero" class="button secondary">回到零点</button><span>只改变显示，不改变保存数据</span></div>'+
-      [0,1].map(ch=>'<div class="wave-channel"><div class="wave-caption"><strong>通道 '+ch+' · 最近 10 秒</strong><span id="wave-scale-'+ch+'"></span></div><canvas id="wave-'+ch+'" class="wave-canvas detail-wave" aria-label="通道 '+ch+' 最近10秒脑电波形"></canvas><p id="wave-overflow-'+ch+'" class="wave-overflow" hidden></p></div>').join('')+
-      '<div class="wave-channel overview-channel"><div class="wave-caption"><strong>本次 30 秒概览</strong><span>通道 0 / 通道 1 · 同一固定尺度</span></div><canvas id="wave-overview" class="wave-canvas overview-wave" aria-label="本次30秒双通道脑电概览"></canvas></div><p id="wave-note" class="wave-note">等待新的波形数据。横轴为本次静息经过时间，原始数据完整保存。</p>'+
-      '<div class="signal-quality-heading"><h3>噪声提示</h3><span id="signal-quality-status" class="signal-state">等待数据</span></div><p class="wave-note">工程阈值仅提示复查，不代表佩戴合格。RMS 为最近 5 秒去均值结果，未做带通滤波。</p><div id="baseline-signal-quality" class="signal-quality-grid" aria-live="polite"></div><p id="baseline-warning-history" class="wave-note"></p>'+
-      '<div class="baseline-actions"><div class="baseline-restart-fields"><label for="baseline-reason">重做原因</label><select id="baseline-reason"><option value="">请选择原因</option>'+["调整佩戴后重采","突跳或尖峰","缓慢漂移","疑似削顶","长时间平直","其他原因"].map(reason=>'<option>'+reason+'</option>').join('')+'</select><input id="baseline-reason-detail" type="text" maxlength="300" placeholder="补充说明（选填）" aria-label="重做原因补充说明"></div><p class="wave-note">需要重做时，请先调整好佩戴，再点击重新采集。此前脑电、原因与次数都会保留。</p><div class="baseline-action-buttons"><button id="baseline-restart" class="button secondary">重新采集 30 秒</button><button id="baseline-accept" class="button" hidden>确认静息，开始视频</button></div><p id="baseline-action-error" class="notice error compact" role="alert" hidden></p></div></div><div class="baseline-progress"><span id="baseline-progress"></span></div></section>';
-    $("#wave-range").addEventListener("change",event=>{waveHalfRange=Number(event.target.value);drawWaves();});
-    $("#wave-center").addEventListener("click",()=>{const from=Math.max(0,waveElapsed-10),recent=waveSamples.filter(s=>s.time_seconds>=from);if(!recent.length)return;waveCenters=[0,1].map(ch=>recent.reduce((sum,s)=>sum+s['channel_'+ch],0)/recent.length);drawWaves();});
-    $("#wave-zero").addEventListener("click",()=>{waveCenters=[0,0];drawWaves();});
+      '<div class="baseline-waves"><div class="wave-controls"><select id="wave-mode" aria-label="波形类型"><option value="filtered">滤波后波形</option><option value="raw">原始波形</option></select><select id="wave-window" aria-label="查看时长"><option value="30">完整 30 秒</option><option value="10">局部 10 秒</option><option value="2">局部 2 秒</option></select><label>起点 <input type="range" id="wave-start" min="0" max="0" step="0.1" value="0" disabled></label><label><input id="wave-auto" type="checkbox" checked>统一自适应</label><label>振幅范围 <input type="range" id="wave-range" min="1000" max="15000" step="1" value="5000"></label><label>± <input id="wave-amplitude" type="number" min="1000" max="15000" step="1" value="5000" aria-label="纵轴半幅数值"> '+waveformUnit+'</label><button id="wave-center" class="button secondary">手动居中</button><button id="wave-zero" class="button secondary">回到零点</button><span>只改变显示，不改变保存数据</span></div>'+
+      [0,1].map(ch=>'<div class="wave-channel"><div class="wave-caption"><strong>通道 '+ch+' · 时域波形</strong><span id="wave-scale-'+ch+'"></span></div><canvas id="wave-'+ch+'" class="wave-canvas detail-wave" aria-label="通道 '+ch+' 静息脑电波形"></canvas><p id="wave-overflow-'+ch+'" class="wave-overflow" hidden></p></div>').join('')+
+      '<div class="wave-channel overview-channel"><div class="wave-caption"><strong>本次 30 秒概览</strong><span>通道 0 / 通道 1 · 共用振幅尺度</span></div><canvas id="wave-overview" class="wave-canvas overview-wave" aria-label="本次30秒双通道脑电概览"></canvas></div><p id="wave-note" class="wave-note">等待新的波形数据。横轴为本次静息经过时间，原始数据完整保存。</p>'+
+      '<div class="signal-quality-heading"><h3>噪声提示</h3><span id="signal-quality-status" class="signal-state">等待数据</span></div><p class="wave-note">实验前按原始信号和采样连续性判定。RMS 为最近 5 秒原始信号的去均值结果。</p><div id="baseline-signal-quality" class="signal-quality-grid" aria-live="polite"></div><p id="baseline-warning-history" class="wave-note"></p>'+
+      '<div class="baseline-actions"><div class="baseline-restart-fields"><label for="baseline-reason">重做原因</label><select id="baseline-reason"><option value="">请选择原因</option>'+["调整佩戴后重采","突跳或尖峰","缓慢漂移","疑似削顶","长时间平直","其他原因"].map(reason=>'<option>'+reason+'</option>').join('')+'</select><input id="baseline-reason-detail" type="text" maxlength="300" placeholder="补充说明（选填）" aria-label="重做原因补充说明"></div><p class="wave-note">调整耳机佩戴和电极接触后，可直接重新采集。此前脑电、原因与次数都会保留。</p><div class="baseline-action-buttons"><button id="baseline-restart" class="button secondary">重新采集 30 秒</button><button id="baseline-accept" class="button" hidden>确认静息，开始视频</button></div><p id="baseline-action-error" class="notice error compact" role="alert" hidden></p></div></div><div class="baseline-progress"><span id="baseline-progress"></span></div></section>';
+    $("#wave-mode").onchange=e=>{waveMode=e.target.value;waveCenters=[0,0];drawWaves();};
+    $("#wave-window").onchange=e=>{waveWindow=Number(e.target.value);waveStart=0;const slider=$("#wave-start");slider.value=0;slider.max=30-waveWindow;slider.disabled=waveWindow===30;drawWaves();};
+    $("#wave-start").oninput=e=>{waveStart=Number(e.target.value);drawWaves();};
+    const slider=$("#wave-range"), number=$("#wave-amplitude"), automatic=$("#wave-auto");
+    function setManual(value){
+      automatic.checked=autoFit=false;
+      waveHalfRange=Math.min(15000,Math.max(1000,Math.round(value)));
+      number.value=slider.value=String(waveHalfRange);
+      drawWaves();
+    }
+    slider.oninput=()=>setManual(slider.valueAsNumber);
+    number.oninput=()=>{if(number.value!==""&&number.validity.valid)setManual(number.valueAsNumber);};
+    number.onchange=()=>setManual(Number.isFinite(number.valueAsNumber)?number.valueAsNumber:waveHalfRange);
+    automatic.onchange=()=>{autoFit=automatic.checked;drawWaves();};
+    $("#wave-center").addEventListener("click",()=>{const recent=waveSamples.filter(s=>s.time_seconds>=waveStart&&s.time_seconds<=waveStart+waveWindow&&Number.isFinite(waveValue(s,0)));if(!recent.length)return;automatic.checked=autoFit=false;const center=recent.reduce((sum,s)=>sum+waveValue(s,0)+waveValue(s,1),0)/(2*recent.length);waveCenters=[center,center];drawWaves();});
+    $("#wave-zero").addEventListener("click",()=>{automatic.checked=autoFit=false;waveCenters=[0,0];drawWaves();});
     $("#baseline-reason").addEventListener("change",updateBaseline);
     $("#baseline-restart").addEventListener("click",()=>void submitBaseline("baseline_restart"));
     $("#baseline-accept").addEventListener("click",()=>void submitBaseline("baseline_accept"));
@@ -216,11 +264,13 @@
     setText("#baseline-status-note",review?"本次静息波形已冻结；确认后开始视频，也可调整佩戴后重做。":"请保持睁眼、安静不动。满 30 秒后查看波形并确认。");
     $("#baseline-progress").style.width=Math.min(100,Math.max(0,(duration-remaining)/duration*100))+"%";
     const blocked=baselineBusy||!connected||isPendingFailure()||!currentBaseline()?.baseline_attempt_id;
-    $("#baseline-restart").disabled=blocked||!$("#baseline-reason").value;
+    $("#baseline-restart").disabled=blocked;
+    const qc=currentBaseline()?.qc,firstBlock=currentBlock()?.block_order===1;
+    if(review&&qc)setText("#baseline-status-note",(qc.passed?"未发现质量异常。":"质量提示："+qc.reasons.join("；")+"。")+"可自行选择继续或重新采集。");
     $("#baseline-accept").hidden=!review;$("#baseline-accept").disabled=blocked||!review;
     $("#baseline-reason").disabled=baselineBusy;$("#baseline-reason-detail").disabled=baselineBusy;
     setText("#baseline-restart",baselineBusy&&baselineRequest?.kind==="baseline_restart"?"正在保存并重做…":"重新采集 30 秒");
-    setText("#baseline-accept",baselineBusy&&baselineRequest?.kind==="baseline_accept"?"正在确认…":"确认静息，开始视频");
+    setText("#baseline-accept",baselineBusy&&baselineRequest?.kind==="baseline_accept"?"正在确认…":firstBlock?"开始实验":"开始视频");
     if(review)setText("#wave-note","本次 30 秒波形已冻结 · "+waveformUnit+" · 固定尺度；确认期间仍连续保存 EEG，不计入本次静息。");
     else if(performance.now()-lastWaveAt>1200)setText("#wave-note",waveSamples.length?"暂未收到新波形，已保留最近画面；采集状态见右侧。":"等待新的波形数据。");
     else setText("#wave-note","10 秒细节 / 30 秒概览 · "+waveformUnit+" · 横轴以主机接收时间为锚点，同批按名义采样间隔展开，仅供观察；未滤波。");
@@ -241,7 +291,7 @@
   }
   async function submitBaseline(kind){
     if(baselineBusy||!controller()||!baselineView()||isPendingFailure())return;
-    const attempt=currentBaseline(),reason=kind==="baseline_restart"?[$("#baseline-reason")?.value,$("#baseline-reason-detail")?.value.trim()].filter(Boolean).join("："):"已查看本次静息波形及提示，人工确认继续";
+    const attempt=currentBaseline(),reason=kind==="baseline_restart"?[$("#baseline-reason")?.value,$("#baseline-reason-detail")?.value.trim()].filter(Boolean).join("：")||"调整佩戴后重采":"已查看本次静息波形及提示，人工确认继续";
     if(!attempt?.baseline_attempt_id||!reason||kind==="baseline_accept"&&state.session.stage!=="baseline_review")return;
     const body={...sessionPayload(),block_id:currentBlock().block_id,baseline_attempt_id:attempt.baseline_attempt_id,reason},signature=JSON.stringify([kind,body]);
     if(!baselineRequest||baselineRequest.signature!==signature)baselineRequest={kind,signature,body:{...body,request_id:crypto.randomUUID()}};
@@ -251,23 +301,36 @@
   }
   function resetWaves(){waveSamples=[];waveCursor=-1;waveBlockId=null;waveAttemptId=null;lastWaveAt=0;waveElapsed=0;waveCenters=[0,0];}
   function acceptWaveform(data){
-    if(!controller()||!baselineView()||data.session_id!==state.session.session_id||data.block_id!==currentBlock()?.block_id||data.baseline_attempt_id!==currentBaseline()?.baseline_attempt_id)return;
+    if(!controller()||state.session.stage!=="baseline_review"||data.session_id!==state.session.session_id||data.block_id!==currentBlock()?.block_id||data.baseline_attempt_id!==currentBaseline()?.baseline_attempt_id)return;
     if(waveBlockId!==data.block_id||waveAttemptId!==data.baseline_attempt_id){resetWaves();waveBlockId=data.block_id;waveAttemptId=data.baseline_attempt_id;}
     const samples=array(data.samples).filter(s=>Number.isFinite(s.sequence)&&s.sequence>waveCursor&&Number.isFinite(s.time_seconds)&&s.time_seconds>=0&&Number.isFinite(s.channel_0)&&Number.isFinite(s.channel_1));
     if(samples.length){
       if(waveCursor>=0&&samples[0].sequence!==waveCursor+1)samples[0]={...samples[0],gap:true};
-      waveSamples.push(...samples);waveCursor=samples.at(-1).sequence;lastWaveAt=performance.now();
+      for(const sample of samples)waveSamples.push(sample);waveCursor=samples.at(-1).sequence;lastWaveAt=performance.now();
       const capacity=Math.max(7500,Math.min(300000,Math.round((Number(data.nominal_sample_rate)||250)*31)));if(waveSamples.length>capacity)waveSamples.splice(0,waveSamples.length-capacity);
     }
     waveformUnit=data.unit||"ADC counts";if(Number.isFinite(data.elapsed_seconds))waveElapsed=Math.max(waveElapsed,Math.min(30,data.elapsed_seconds));
     drawWaves();
   }
   function drawWaves(){
-    const frozen=state?.session?.stage==="baseline_review",stale=!frozen&&performance.now()-lastWaveAt>1200,from=Math.max(0,waveElapsed-10);
+    const frozen=state?.session?.stage==="baseline_review",stale=!frozen&&performance.now()-lastWaveAt>1200,from=waveStart;
+    if(autoFit&&waveSamples.length){
+      let lo=Infinity,hi=-Infinity;
+      for(const sample of waveSamples){
+        if(sample.time_seconds<from||sample.time_seconds>from+waveWindow)continue;
+        for(const ch of [0,1]){
+          const value=waveValue(sample,ch);
+          if(Number.isFinite(value)){lo=Math.min(lo,value);hi=Math.max(hi,value);}
+        }
+      }
+      if(hi>=lo){waveCenters=[(hi+lo)/2,(hi+lo)/2];waveHalfRange=Math.min(15000,Math.max(1000,Math.ceil((hi-lo)*0.55)));
+        $("#wave-range").value=String(waveHalfRange);
+        if(document.activeElement!==$("#wave-amplitude"))$("#wave-amplitude").value=String(waveHalfRange);}
+    }
     for(const ch of [0,1]){
-      setText("#wave-scale-"+ch,"中心 "+formatWaveValue(waveCenters[ch])+" · ±"+waveHalfRange+" "+waveformUnit);
-      drawWaveCanvas($("#wave-"+ch),[ch],from,from+10,stale);
-      const overflow=waveSamples.filter(s=>s.time_seconds>=from&&s.time_seconds<=from+10).some(s=>Math.abs(s['channel_'+ch]-waveCenters[ch])>waveHalfRange);
+      setText("#wave-scale-"+ch,"中心 "+formatWaveValue(waveCenters[ch])+" · ±"+formatWaveValue(waveHalfRange)+" "+waveformUnit);
+      drawWaveCanvas($("#wave-"+ch),[ch],from,from+waveWindow,stale);
+      const overflow=waveSamples.filter(s=>s.time_seconds>=from&&s.time_seconds<=from+waveWindow).some(s=>Number.isFinite(waveValue(s,ch))&&Math.abs(waveValue(s,ch)-waveCenters[ch])>waveHalfRange);
       const note=$("#wave-overflow-"+ch);if(note){note.hidden=!overflow;note.textContent="部分波形超出当前画框，请调大纵轴范围或手动居中；超出画框不等于 ADC 削顶。";}
     }
     drawWaveCanvas($("#wave-overview"),[0,1],0,30,stale);
@@ -279,8 +342,8 @@
     canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);const ctx=canvas.getContext("2d");if(!ctx)return;
     ctx.scale(ratio,ratio);ctx.clearRect(0,0,w,h);ctx.font="10px Segoe UI,Microsoft YaHei,sans-serif";
     ctx.fillStyle="#7c9189";ctx.strokeStyle="#e3ece7";ctx.lineWidth=1;
-    const tick=channels.length===1?2:5;
-    for(let second=Math.ceil(from/tick)*tick;second<=to+.001;second+=tick){const x=left+(second-from)/(to-from)*pw;ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,h-bottom);ctx.stroke();ctx.textAlign="center";ctx.fillText(second.toFixed(0)+"s",x,h-7);}
+    const tick=to-from<=2?.5:channels.length===1?2:5;
+    for(let second=Math.ceil(from/tick)*tick;second<=to+.001;second+=tick){const x=left+(second-from)/(to-from)*pw;ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,h-bottom);ctx.stroke();ctx.textAlign="center";ctx.fillText(Number(second.toFixed(1))+"s",x,h-7);}
     for(let lane=0;lane<channels.length;lane++){
       const ch=channels[lane],center=waveCenters[ch],yTop=top+lane*laneHeight,yBottom=yTop+laneHeight,mid=(yTop+yBottom)/2,halfHeight=laneHeight/2-10;
       ctx.fillStyle="#7c9189";ctx.textAlign="right";
@@ -288,7 +351,7 @@
       if(channels.length>1){ctx.textAlign="left";ctx.fillStyle=ch===0?"#14786b":"#697fa6";ctx.fillText("通道 "+ch,left+5,yTop+10);}
       const values=waveSamples.filter(s=>s.time_seconds>=from&&s.time_seconds<=to);
       ctx.save();ctx.beginPath();ctx.rect(left,yTop,pw,laneHeight);ctx.clip();ctx.strokeStyle=ch===0?"#14786b":"#778baf";ctx.lineWidth=1.2;ctx.globalAlpha=stale ? .45 : 1;ctx.beginPath();let drawing=false,lastTime=null;
-      for(const sample of values){const x=left+(sample.time_seconds-from)/(to-from)*pw,y=mid-(sample['channel_'+ch]-center)/waveHalfRange*halfHeight;if(!drawing||sample.gap||lastTime!==null&&sample.time_seconds<lastTime)ctx.moveTo(x,y);else ctx.lineTo(x,y);drawing=true;lastTime=sample.time_seconds;}
+      for(const sample of values){const value=waveValue(sample,ch);if(!Number.isFinite(value)){drawing=false;continue;}const x=left+(sample.time_seconds-from)/(to-from)*pw,y=mid-(value-center)/waveHalfRange*halfHeight;if(!drawing||sample.gap||lastTime!==null&&sample.time_seconds<lastTime)ctx.moveTo(x,y);else ctx.lineTo(x,y);drawing=true;lastTime=sample.time_seconds;}
       ctx.stroke();ctx.restore();
       if(!values.length||stale){ctx.fillStyle="#8b9c94";ctx.textAlign="center";ctx.fillText(!values.length?"等待波形数据":"等待新数据 · 已保留最近画面",left+pw/2,mid);}
     }
@@ -400,7 +463,7 @@
   function renderTerminal(){
     const s=state.session,done=s.status==="completed",summary=s.summary||{},files=array(s.files).length?s.files:["eeg_raw.csv","labels.csv","config.json"],descriptions={"eeg_raw.csv":"本轮连续双通道原始 EEG","labels.csv":"阶段、片段、自评、课后题与质量日志","config.json":"身份、素材、参数和结束摘要"};
     const title=done?"本轮采集完成，数据已保存":s.status==="save_failed"?"保存失败，请检查已有文件":s.status==="aborted"?"本轮已主动中止":"本轮采集已中断";
-    $("#main-content").innerHTML='<section class="card"><div class="terminal-body"><div class="terminal-symbol '+(done?"":"error")+'">'+(done?"✓":"!")+"</div><h2>"+esc(title)+'</h2><p class="terminal-description">'+(done?"2 个视频、2 次静息、20 组双项自评和 8 道课后题已完成，文件保存校验通过。":esc(s.reason||"已有数据保留；再次尝试将创建新记录。"))+'</p><div class="result-meta"><span>被试 <strong>'+esc(s.subject_id)+"</strong></span><span>第 "+esc(s.round)+" 轮 · "+esc(s.sequence_group)+" 组</span><span>"+esc(statusLabels[s.status])+"</span>"+(summary.actual_rows!==undefined?"<span>EEG 记录 "+esc(summary.actual_rows)+" 行</span>":"")+'</div><p class="subtitle" style="margin-bottom:8px">本轮保存目录</p><div class="output-path">'+esc(s.output_directory||"目录信息尚不可用")+'</div><ul class="file-list">'+files.map(f=>"<li><strong>"+esc(f)+"</strong><span>"+esc(descriptions[f]||"")+"</span></li>").join("")+"</ul>"+(!done?'<div class="notice caution">'+(s.status==="save_failed"?"请保留现有文件，检查磁盘或服务日志。写盘异常时文件可能不完整。":"这次记录不是完整实验。重采将从本轮第一个视频前静息重新开始，旧文件不覆盖。")+"</div>":"")+'<div class="terminal-actions"><button id="new-registration" class="button">返回登记 →</button><button id="retry-registration" class="button secondary">重新采集本轮</button></div></div></section>';
+    $("#main-content").innerHTML='<section class="card"><div class="terminal-body"><div class="terminal-symbol '+(done?"":"error")+'">'+(done?"✓":"!")+"</div><h2>"+esc(title)+'</h2><p class="terminal-description">'+(done?"2 个视频、2 次静息、20 组双项自评和 8 道课后题已完成，文件保存校验通过。":esc(s.reason||"已有数据保留；再次尝试将创建新记录。"))+'</p><div class="result-meta"><span>被试 <strong>'+esc(s.subject_id)+"</strong></span><span>第 "+esc(s.round)+" 轮 · "+esc(s.sequence_group)+" 组</span><span>"+esc(statusLabels[s.status])+"</span>"+(summary.actual_rows!==undefined?"<span>EEG 记录 "+esc(summary.actual_rows)+" 行</span>":"")+'</div><p class="subtitle" style="margin-bottom:8px">本轮保存目录</p><div class="output-path">'+esc(s.output_directory||"目录信息尚不可用")+'</div><ul class="file-list">'+files.map(f=>"<li><strong>"+esc(f)+"</strong><span>"+esc(descriptions[f]||"")+"</span></li>").join("")+"</ul>"+(done&&summary.unknown_gap?'<div class="notice caution">本轮存在无法精确估计的 EEG 缺口。请根据 labels.csv 中的 DATA_GAP 记录复核相应片段。</div>':"")+(!done?'<div class="notice caution">'+(s.status==="save_failed"?"请保留现有文件，检查磁盘或服务日志。写盘异常时文件可能不完整。":"这次记录不是完整实验。重采将从本轮第一个视频前静息重新开始，旧文件不覆盖。")+"</div>":"")+'<div class="terminal-actions"><button id="new-registration" class="button">返回登记 →</button><button id="retry-registration" class="button secondary">重新采集本轮</button></div></div></section>';
     const back=retry=>{dismissedSession=s.session_id;preflight=null;draft={...blankDraft(),subject_id:s.subject_id,participant_name:s.participant_name||"",round:retry?String(s.round):""};if(retry)for(const b of array(s.blocks)){if(b.condition==="H")draft.high_video_id=b.video.video_id;if(b.condition==="L")draft.low_video_id=b.video.video_id;}startRequestId=crypto.randomUUID();clearNotice();render();};
     $("#new-registration").addEventListener("click",()=>back(false));$("#retry-registration").addEventListener("click",()=>back(true));
   }
@@ -419,6 +482,12 @@
     try{await api("browser_probe",{videos:results});}catch(e){probeErrors.push(e.message);}probing=false;probeComplete=key===catalogKey;probedCatalogKey=key;updateRegistration();
   }
   function preloadRound(plan){document.querySelectorAll("[data-round-preload]").forEach(n=>{n.removeAttribute("src");n.load();n.remove();});for(const b of plan){if(!b.video?.url)continue;const v=document.createElement("video");v.dataset.roundPreload="true";v.preload="auto";v.src=b.video.url;$("#preload-bin").append(v);v.load();}}
+  window.addEventListener("keydown",e=>{
+    if(e.key==="Escape"&&restingTimer!==null&&!$("#abort-dialog").open){
+      e.preventDefault();
+      openAbort();
+    }
+  });
   function openAbort(){if(controller()&&!$("#abort-dialog").open)$("#abort-dialog").showModal();}
   $("#abort-button").addEventListener("click",openAbort);$("#cancel-abort").addEventListener("click",()=>{$("#abort-dialog").close();if(!$("#probe-layer").hidden)$("#probe-abort")?.focus();});
   $("#confirm-abort").addEventListener("click",async()=>{const b=$("#confirm-abort");b.disabled=true;try{if(controller())await api("abort",sessionPayload());$("#abort-dialog").close();}catch(e){notice(e.message);$("#abort-dialog").close();}finally{b.disabled=false;}});
@@ -426,13 +495,20 @@
   function connectSocket(){
     if(unloading)return;socket=new WebSocket((location.protocol==="https:"?"wss:":"ws:")+"//"+location.host+"/ws?client_id="+encodeURIComponent(clientId));
     socket.addEventListener("open",()=>{setConnection(true);clearTimeout(reconnectTimer);});
-    socket.addEventListener("message",e=>{try{const m=JSON.parse(e.data);if(m.type==="state")acceptState(m.state);else if(m.type==="waveform")acceptWaveform(m);}catch{notice("收到无法解析的服务数据，请检查本地服务版本。");}});
+    socket.addEventListener("message",e=>{
+      let message;
+      try{message=JSON.parse(e.data);}catch{notice("本地服务返回了无效的 JSON 数据。");return;}
+      try{
+        if(message.type==="state")acceptState(message.state);
+        else if(message.type==="waveform")acceptWaveform(message);
+      }catch(error){console.error("MindFlow 页面更新失败",error);notice("页面更新失败："+error.message);}
+    });
     socket.addEventListener("close",()=>{setConnection(false);if(!unloading)reconnectTimer=setTimeout(connectSocket,1500);});socket.addEventListener("error",()=>setConnection(false));
   }
-  window.addEventListener("resize",()=>{positionProbe();if(baselineView())drawWaves();});window.addEventListener("scroll",positionProbe,{passive:true});
+  window.addEventListener("resize",()=>{positionProbe();if(state?.session?.stage==="baseline_review")drawWaves();});window.addEventListener("scroll",positionProbe,{passive:true});
   window.addEventListener("pagehide",()=>{unloading=true;if(controller()){const payload=JSON.stringify({client_id:clientId,...sessionPayload()});if(!navigator.sendBeacon("/api/unload",new Blob([payload],{type:"application/json"})))void fetch("/api/unload",{method:"POST",headers:{"Content-Type":"application/json"},body:payload,keepalive:true});}socket?.close();});
   window.addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
-  setInterval(async()=>{if(!controller()||heartbeatBusy||unloading)return;heartbeatBusy=true;try{await api("heartbeat",sessionPayload());}catch(e){notice("采集页面心跳失败："+e.message);}finally{heartbeatBusy=false;}},750);
+  setInterval(async()=>{if(!controller()||heartbeatBusy||unloading)return;heartbeatBusy=true;try{await api("heartbeat",{...sessionPayload(),ack_only:true});}catch(e){notice("采集页面心跳失败："+e.message);}finally{heartbeatBusy=false;}},3000);
   setInterval(()=>{if(controller())void synchronizeClock().catch(e=>notice(e.message));},30000);
   void(async()=>{try{const r=await fetch("/api/state",{cache:"no-store"});if(!r.ok)throw new Error("无法读取本地服务状态");acceptState(await r.json());}catch(e){notice(e.message);}connectSocket();})();
 })();

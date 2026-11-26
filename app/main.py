@@ -61,8 +61,12 @@ class ApiHandler(LocalOnly, tornado.web.RequestHandler):
             if not isinstance(body, dict):
                 raise ExperimentError('请求内容必须是对象')
             result = await self.controller.action(action, body)
-            self.write(dict(ok=True, state=self.controller.state(), **result))
+            if action == 'heartbeat' and body.get('ack_only') is True and self.controller.recording:
+                self.write(dict(ok=True))
+            else:
+                self.write(dict(ok=True, state=self.controller.state(), **result))
         except (ValueError, OSError, RuntimeError) as exc:
+            logging.warning('API %s rejected: %s', action, exc)
             self.set_status(400)
             self.write(dict(ok=False, error=str(exc), state=self.controller.state()))
         except Exception:
@@ -77,10 +81,24 @@ class StateSocket(LocalOnly, tornado.websocket.WebSocketHandler):
 
     def open(self):
         self.check_local()
-        self.wave_cursor = 0
         self.wave_pending = None
         self.controller.clients.add(self)
-        self.state_pending = self.write_message({'type': 'state', 'state': self.controller.state()})
+        self.state_pending = self.send_update({'type': 'state', 'state': self.controller.state()})
+
+    def send_update(self, message):
+        pending = self.write_message(message)
+        pending.add_done_callback(self._write_finished)
+        return pending
+
+    def _write_finished(self, pending):
+        try:
+            pending.result()
+        except (asyncio.CancelledError, tornado.websocket.WebSocketClosedError, tornado.iostream.StreamClosedError):
+            self.controller.clients.discard(self)
+
+    def on_pong(self, data):
+        # Browsers answer protocol pings independently of page JavaScript timers.
+        self.controller.page_contact(self.get_argument('client_id', ''))
 
     async def on_message(self, message):
         try:
@@ -104,7 +122,8 @@ class LocalStatic(LocalOnly, tornado.web.StaticFileHandler):
 
     def set_extra_headers(self, path):
         self.set_header('X-Content-Type-Options', 'nosniff')
-        if path.endswith(('.html', '.js', '.css')):
+        # A request for "/" serves index.html with an empty route path.
+        if self.absolute_path.endswith(('.html', '.js', '.css')):
             self.set_header('Cache-Control', 'no-cache')
 
     def compute_etag(self):
@@ -208,38 +227,27 @@ async def run(args):
                     try:
                         if pending is not None:
                             pending.result()
-                        client.state_pending = client.write_message(state)
+                        client.state_pending = client.send_update(state)
                     except (tornado.websocket.WebSocketClosedError, tornado.iostream.StreamClosedError):
                         controller.clients.discard(client)
                 last_publish = now
-            # Bounded incremental display stream. Raw capture never waits for drawing.
-            for client in list(controller.clients):
-                pending = getattr(client, 'wave_pending', None)
-                if pending is not None and not pending.done():
-                    continue
-                if pending is not None:
-                    try:
-                        pending.result()
-                    except (tornado.websocket.WebSocketClosedError, tornado.iostream.StreamClosedError):
-                        controller.clients.discard(client)
+            # The participant sees only the timer while EEG is being collected.
+            # Send the frozen waveform once the review screen is available.
+            if controller.recording and controller.session['stage'] == 'baseline_review':
+                attempt = controller.session['current_baseline_attempt']['baseline_attempt_id']
+                for client in list(controller.clients):
+                    if getattr(client, 'wave_attempt_id', None) == attempt:
                         continue
-                waveform = controller.waveform(getattr(client, 'wave_cursor', 0))
-                if waveform is not None and waveform['samples']:
+                    pending = (client.state_pending, client.wave_pending)
+                    if any(write is not None and not write.done() for write in pending):
+                        continue
                     try:
-                        attempt = waveform.get('baseline_attempt_id')
-                        if attempt != getattr(client, 'wave_attempt_id', None):
-                            # A restart can complete between one-second state
-                            # publications. Deliver its state on this same ordered
-                            # socket before any new-attempt samples, and replay
-                            # this attempt from zero so no first packet is lost.
-                            state_pending = getattr(client, 'state_pending', None)
-                            if state_pending is not None and not state_pending.done():
-                                continue
-                            client.state_pending = client.write_message({'type': 'state', 'state': controller.state()})
-                            waveform = controller.waveform(0)
+                        # On restart or reconnect, establish the review state before its waveform.
+                        client.state_pending = client.send_update({'type': 'state', 'state': controller.state()})
+                        waveform = controller.waveform(0)
+                        if waveform is not None:
+                            client.wave_pending = client.send_update(waveform)
                             client.wave_attempt_id = attempt
-                        client.wave_pending = client.write_message(waveform)
-                        client.wave_cursor = waveform['cursor']
                     except (tornado.websocket.WebSocketClosedError, tornado.iostream.StreamClosedError):
                         controller.clients.discard(client)
             try:

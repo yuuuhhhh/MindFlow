@@ -1,4 +1,5 @@
 """Loopback transport tests on an ephemeral port with an isolated media root."""
+import asyncio
 import json
 from pathlib import Path
 import tempfile
@@ -75,6 +76,7 @@ class HttpTests(AsyncHTTPTestCase):
         page = self.fetch("/")
         self.assertEqual(page.code, 200)
         self.assertIn("中文模拟测试", page.body.decode())
+        self.assertEqual(page.headers.get("Cache-Control"), "no-cache")
         state = self.fetch("/api/state")
         self.assertEqual(state.code, 200)
         self.assertEqual(json.loads(state.body), self.controller.state())
@@ -144,6 +146,21 @@ class HttpTests(AsyncHTTPTestCase):
             initial = json.loads(await connection.read_message())
             self.assertEqual(initial, {"type": "state", "state": self.controller.state()})
             self.assertEqual(self.controller.actions, [])
+        finally:
+            connection.close()
+
+    @gen_test
+    async def test_protocol_ping_confirms_connected_page(self):
+        pong = asyncio.get_running_loop().create_future()
+        def record_contact(client_id):
+            if not pong.done():
+                pong.set_result(client_id)
+        self.controller.page_contact = record_contact
+        connection = await websocket_connect(self.get_url("/ws?client_id=test-owner").replace("http:", "ws:"))
+        try:
+            await connection.read_message()
+            next(iter(self.controller.clients)).ping(b"")
+            self.assertEqual(await asyncio.wait_for(pong, 2), "test-owner")
         finally:
             connection.close()
 

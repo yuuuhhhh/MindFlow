@@ -74,6 +74,8 @@ def load_settings(root: Path) -> dict:
         ("uv_scale", 0.000000001, 1000000, False),
     ):
         _number(settings, key, minimum, maximum, integer=integer)
+    settings.setdefault("data_interrupt_seconds", settings["data_timeout_seconds"])
+    _number(settings, "data_interrupt_seconds", settings["data_timeout_seconds"], 60)
     if settings["sequence_trust_seconds"] >= 256 / settings["nominal_sample_rate"]:
         raise ConfigurationError("sequence_trust_seconds 必须短于名义采样率下的 8 位序号回绕周期")
     for key in ("baseline_instruction", "target_name"):

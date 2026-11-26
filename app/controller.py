@@ -23,6 +23,7 @@ from .protocol import FrameParser
 from .quality import QualityTracker, ALGORITHM_VERSION
 from .signal_quality import SignalQuality
 from .recorder import Recorder, recover_sessions
+from .baseline_qc import review as review_baseline
 
 
 class ExperimentError(ValueError):
@@ -69,6 +70,7 @@ class Controller:
         self.device_status, self.device_detail = 'disconnected', ''
         self.device = (SimulatedDevice if simulate else RealDevice)(self.settings, self.on_data, self.on_status)
         self.session = self.recorder = None
+        self.last_notification_ns = None
         self.row_index = self.notification_id = self.last_quality_ns = self.last_heartbeat_ns = 0
         self.syncs, self.probes, self.start_requests = {}, {}, {}
         self.seen_events, self.presented_probes, self.presented_questions = set(), set(), set()
@@ -148,7 +150,10 @@ class Controller:
         now = self.clock()
         previous = self.quality.last_frame_monotonic_ns
         anchor = previous if previous is not None else (self.session['started_monotonic_ns'] if self.recording else None)
-        if anchor is not None and now-anchor > self.settings['data_timeout_seconds']*1e9:
+        if self.last_notification_ns is not None and now-self.last_notification_ns > self.settings['data_timeout_seconds']*1e9:
+            self.parser.reset()
+        self.last_notification_ns = now
+        if anchor is not None and now-anchor > self.settings['data_interrupt_seconds']*1e9:
             self.parser.reset()
             self.quality.new_epoch('data_timeout_on_receive', now)
             self._wave.clear()
@@ -159,6 +164,11 @@ class Controller:
         self.notification_id += 1
         old_errors = self.parser.error_count
         frames = self.parser.feed(bytes(data))
+        if (frames and self.recording and not self._pending_failure and previous is None
+                and now-anchor > self.settings['data_timeout_seconds']*1e9):
+            self.quality.new_epoch('delayed_first_frame', now)
+            self.event('DATA_GAP', details={'unknown_missing': True, 'last_received_monotonic_ns': None,
+                                            'gap_start_monotonic_ns': anchor})
         for index, frame in enumerate(frames):
             info = self.quality.ingest(frame, now)
             self.signal_quality.ingest(frame, info, now)
@@ -166,7 +176,7 @@ class Controller:
                 self.parser.reset()
                 if self.recording:
                     self.event('SEQUENCE_ANOMALY', details=info)
-                    self.event('DATA_GAP', details={'unknown_missing': True, **info})
+                    self.event('DATA_GAP', details={'unknown_missing': True, 'last_received_monotonic_ns': previous, **info})
             elif info.get('missing_frames') and self.recording:
                 self.event('DATA_GAP', details={'unknown_missing': False, 'estimated_missing_frames': info['missing_frames'],
                     'device_seq': frame['device_seq'], 'algorithm_version': ALGORITHM_VERSION})
@@ -200,7 +210,7 @@ class Controller:
                 self._wave.append(dict(sequence=self._wave_sequence, received_monotonic_ns=now,
                     time_seconds=display_time,
                     channel_0=frame['channel_0_raw']*scale, channel_1=frame['channel_1_raw']*scale,
-                    gap=display_gap))
+                    signal_gap=bool(info.get('anomaly_reason') or info.get('missing_frames') or info.get('frame_status') == 'duplicate'), gap=display_gap))
             row = dict(frame, **{k: info[k] for k in ('frame_status', 'stream_epoch_id')})
             row.update(session_id=s['session_id'], subject_id=s['subject_id'], round=s['round'],
                 stage=s['stage'], block_id=s['current_block']['block_id'],
@@ -261,7 +271,7 @@ class Controller:
             event_time_utc=self.utc(event_ns), event_monotonic_ns=event_ns,
             elapsed_ms=(event_ns-s['started_monotonic_ns'])/1e6, server_received_monotonic_ns=received,
             last_sample_row_index=self.row_index-1 if self.row_index else None,
-            stream_epoch_id=self.quality.snapshot(received).get('stream_epoch_id'), stage=s['stage'],
+            stream_epoch_id=self.quality.stream_epoch_id, stage=s['stage'],
             details_json=json.dumps(details, ensure_ascii=False, allow_nan=False),
             request_id=details.get('request_id'), **audit)
         block, trial = s.get('current_block'), s.get('current_trial')
@@ -397,6 +407,10 @@ class Controller:
             raise ExperimentError('采集记录编号不匹配')
         if body.get('client_id') != self.session['controller_id']:
             raise ExperimentError('当前页面仅可查看，采集由另一个页面控制')
+
+    def page_contact(self, client_id):
+        if self.recording and client_id == self.session['controller_id']:
+            self.last_heartbeat_ns = self.clock()
 
     def require_recording(self):
         if not self.recording or self._pending_failure:
@@ -581,11 +595,7 @@ class Controller:
                 return {}
             self.control(body)
             if name == 'heartbeat':
-                if self.recording:
-                    if self.clock()-self.last_heartbeat_ns > self.settings['page_heartbeat_seconds']*1e9:
-                        await self.finish('interrupted', '控制页面心跳超时后恢复，本轮不自动续采')
-                    else:
-                        self.last_heartbeat_ns = self.clock()
+                self.page_contact(cid)
                 return {}
             if name == 'abort':
                 if self.recording:
@@ -772,6 +782,8 @@ class Controller:
             summary['status'] = 'warning'
         attempt.update(status=status, ended_monotonic_ns=now, end_sample_row_index_exclusive=self.row_index,
             duration_seconds=(now-attempt['started_monotonic_ns'])/1e9, end_reason=reason, quality_summary=summary)
+        if status == 'completed':
+            attempt['qc'] = review_baseline(self._wave, self.settings, summary)
         self.event('BASELINE_END', details=copy.deepcopy(attempt), ns=now)
 
     def complete_baseline(self):
@@ -1082,26 +1094,33 @@ class Controller:
                 return
             now, s = self.clock(), self.session
             quality = self.quality.snapshot(now)
-            if now-self.last_heartbeat_ns > self.settings['page_heartbeat_seconds']*1e9:
-                await self.finish('interrupted', '控制页面心跳超时')
-                return
+            page_timeout = self.settings['page_heartbeat_seconds']
+            if now-self.last_heartbeat_ns > page_timeout*1e9:
+                reason = f'控制页面失联：超过 {page_timeout} 秒未收到页面心跳或 WebSocket 应答'
+                if s['stage'] in ('video_playing', 'video_buffering'):
+                    buffering = s['stage'] == 'video_buffering'
+                    trial = s['current_trial']
+                    since = trial['stall_since_ns' if buffering else 'last_progress_ns']
+                    video_timeout = self.settings['video_timeout_seconds']
+                    if since is not None and now-since > video_timeout*1e9:
+                        detail = '视频暂停或缓冲' if buffering else '视频进度未更新'
+                        await self.finish('interrupted', f'{reason}，且{detail}超过 {video_timeout} 秒')
+                        return
+                else:
+                    await self.finish('interrupted', reason)
+                    return
             if not self.usable_sync(s['controller_id'], now):
                 self.audit_sync_expiry(now)
                 await self.finish('interrupted', '超过120秒未获得有效时钟同步')
                 return
-            if quality.get('data_status') in ('waiting', 'interrupted') and now-s['started_monotonic_ns'] > self.settings['data_timeout_seconds']*1e9:
+            previous = self.quality.last_frame_monotonic_ns
+            anchor = previous if previous is not None else s['started_monotonic_ns']
+            if now-anchor > self.settings['data_interrupt_seconds']*1e9:
                 self.event('DATA_TIMEOUT')
-                self.event('DATA_GAP', details={'unknown_missing': True})
+                self.event('DATA_GAP', details={'unknown_missing': True, 'last_received_monotonic_ns': previous})
                 self.parser.reset()
                 self.quality.new_epoch('data_timeout', now)
                 await self.finish('interrupted', '脑电数据流中断')
-                return
-            trial = s.get('current_trial')
-            if trial and s['stage'] == 'video_buffering' and trial['stall_since_ns'] is not None and now-trial['stall_since_ns'] > self.settings['video_timeout_seconds']*1e9:
-                await self.finish('interrupted', '视频持续暂停或缓冲超过允许时间')
-                return
-            if trial and s['stage'] == 'video_playing' and trial['last_progress_ns'] is not None and now-trial['last_progress_ns'] > self.settings['video_timeout_seconds']*1e9:
-                await self.finish('interrupted', '视频播放进度停止更新')
                 return
             if s['stage'] == 'baseline' and now >= s['baseline_end_ns']:
                 self.complete_baseline()

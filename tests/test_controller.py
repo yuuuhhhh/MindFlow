@@ -79,7 +79,16 @@ class ControllerTests(unittest.IsolatedAsyncioTestCase):
             step = min(.25, remaining)
             self.clock.advance(step)
             remaining -= step
-            if with_data:
+            if with_data and self.controller.session.get('stage') == 'baseline':
+                # A quarter-second tick carries a batch at the configured sample rate.
+                frames = []
+                for _ in range(round(step * self.controller.settings['nominal_sample_rate'])):
+                    raw = (self.sequence % 32 - 16) * 20
+                    frames.append(encode_frame(self.sequence, raw, -raw))
+                    self.sequence = (self.sequence + 1) % 256
+                if frames:
+                    self.controller.on_data(b"".join(frames))
+            elif with_data:
                 self.feed()
             if heartbeat and self.controller.recording:
                 await self.controller.action("heartbeat", self.body())
@@ -334,6 +343,20 @@ class ControllerTests(unittest.IsolatedAsyncioTestCase):
         await self.advance(.25)
         self.assertEqual(self.controller.session["stage"], "video_ready")
         self.assertFalse(self.controller.waveform(after_sequence=0))
+
+    async def test_operator_can_accept_baseline_with_quality_warnings(self):
+        await self.start()
+        for _ in range(120):
+            self.clock.advance(.25)
+            self.feed()
+            await self.controller.action("heartbeat", self.body())
+            await self.controller.tick()
+        attempt = self.controller.session["current_baseline_attempt"]
+        self.assertFalse(attempt["qc"]["passed"])
+        await self.accept_baseline()
+        self.assertEqual(attempt["status"], "accepted")
+        self.assertFalse(attempt["qc"]["passed"])
+        self.assertEqual(self.controller.session["stage"], "video_ready")
 
     async def test_baseline_review_freezes_wave_and_keeps_raw_review_rows(self):
         await self.start()
@@ -867,22 +890,64 @@ class ControllerTests(unittest.IsolatedAsyncioTestCase):
         await self.start(confirm_retry=True)
         self.assertTrue(self.controller.recording)
 
-    async def test_video_fault_is_not_completion(self):
+    async def test_buffering_timeout_requires_page_timeout(self):
         await self.start()
         await self.advance(30)
         await self.media("playing",0)
         await self.advance(.1)
         await self.media("pause",.1)
         await self.advance(5.25)
-        self.assertEqual(self.controller.session["status"],"interrupted")
+        self.assertTrue(self.controller.recording)
+        await self.advance(30.25, heartbeat=False)
+        self.assertEqual(self.controller.session["status"], "interrupted")
+        self.assertIn("视频暂停或缓冲", self.controller.session["reason"])
+
+    async def test_playback_requires_both_timeouts(self):
+        await self.start()
+        await self.advance(30)
+        await self.media("playing", 0)
+        await self.advance(6)
+        self.assertTrue(self.controller.recording)
+        for second in range(1, 33):
+            await self.advance(1, heartbeat=False)
+            await self.media("progress", second*.02)
+        self.assertTrue(self.controller.recording)
+        await self.advance(5, heartbeat=False)
+        self.assertTrue(self.controller.recording)
+        await self.advance(.25, heartbeat=False)
+        self.assertEqual(self.controller.session["status"], "interrupted")
+        self.assertIn("视频进度未更新", self.controller.session["reason"])
 
     async def test_data_and_page_timeout_interrupt(self):
         await self.start()
-        await self.advance(1.25,with_data=False)
+        self.feed()
+        await self.advance(30)
+        await self.media("playing", 0)
+        await self.advance(3.75,with_data=False,heartbeat=False)
+        await self.controller.action("heartbeat", self.body())
+        self.assertTrue(self.controller.recording)
+        rows = self.controller.row_index
+        self.feed()
+        self.assertEqual(self.controller.row_index, rows+1)
+        self.assertTrue(self.controller.quality.totals['unknown_gap'])
+        await self.media("boundary",self.controller.session["current_trial"]["planned_end_seconds"])
+        self.assertEqual(self.controller.session["stage"], "probe")
+        await self.advance(5.25,with_data=False)
+        self.assertEqual(self.controller.session["reason"], "脑电数据流中断")
         self.assertEqual(self.controller.session["status"],"interrupted")
         self.feed()
         await self.start()
-        await self.advance(3.25,heartbeat=False)
+        # No HTTP heartbeats during baseline. Only the owning socket keeps it alive.
+        for _ in range(3):
+            await self.advance(10, heartbeat=False, auto_accept_baseline=False)
+            self.controller.page_contact(OWNER)
+        self.assertTrue(self.controller.recording)
+        self.assertEqual(self.controller.session['stage'], 'baseline_review')
+        for _ in range(3):
+            await self.advance(10, heartbeat=False, auto_accept_baseline=False)
+            self.controller.page_contact(OBSERVER)
+        await self.advance(.25, heartbeat=False, auto_accept_baseline=False)
+        self.assertIn('控制页面失联', self.controller.session['reason'])
         self.assertEqual(self.controller.session["status"],"interrupted")
 
     async def test_refresh_interrupts_and_terminal_files_are_immutable(self):

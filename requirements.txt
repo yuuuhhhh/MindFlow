@@ -1,2 +1,4 @@
 tornado==6.5.2
 bleak==1.1.1
+numpy==2.2.6
+scipy==1.15.3
