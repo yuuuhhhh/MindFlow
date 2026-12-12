@@ -397,7 +397,8 @@ class Controller:
                     or type(value.get('round')) is not int or value['round'] != rnd):
                     continue
                 result.append({**{k: value.get(k) for k in ('session_id', 'started_at_utc', 'attempt_number')},
-                               'status': value.get('session_status')})
+                               'status': value.get('session_status'),
+                               'acquisition_mode': value.get('acquisition_mode', 'round')})
             except (OSError, ValueError):
                 continue
         return sorted(result, key=lambda x: x.get('started_at_utc') or '')
@@ -490,6 +491,12 @@ class Controller:
             raise ExperimentError('同一请求标识不能用于不同答案')
         return key
 
+    async def requested_plan(self, body, subject, rnd):
+        return await asyncio.to_thread(plan_for, self.root, rnd, subject_id=subject,
+            high_video_id=body.get('high_video_id'), low_video_id=body.get('low_video_id'),
+            acquisition_mode=body.get('acquisition_mode', 'round'),
+            makeup_video_id=body.get('makeup_video_id'), makeup_condition=body.get('makeup_condition'))
+
     async def action(self, name, body):
         cid = body.get('client_id', '')
         if not isinstance(cid, str) or not 8 <= len(cid) <= 100:
@@ -502,8 +509,7 @@ class Controller:
             await self.refresh_catalog()
             if self.preflight_errors:
                 raise ExperimentError('；'.join(self.preflight_errors))
-            plan = await asyncio.to_thread(plan_for, self.root, rnd, subject_id=subject,
-                high_video_id=body.get('high_video_id'), low_video_id=body.get('low_video_id'))
+            plan = await self.requested_plan(body, subject, rnd)
             return dict(plan=safe_plan(plan), plan_id=plan_fingerprint(subject, rnd, plan,
                 participant_name=participant_name, settings=self.settings), sequence_group=group_for(subject),
                 group_assignment=assignment_for(subject), previous_attempts=self.attempts(subject, rnd), errors=[])
@@ -614,7 +620,8 @@ class Controller:
             raise ExperimentError('开始请求标识无效')
         subject, rnd = self.identity(body)
         participant_name = validate_name(body.get('participant_name', ''))
-        payload = (subject, participant_name, rnd, body.get('high_video_id'), body.get('low_video_id'), body.get('plan_id'))
+        payload = (subject, participant_name, rnd, body.get('high_video_id'), body.get('low_video_id'), body.get('plan_id'),
+                   body.get('acquisition_mode', 'round'), body.get('makeup_video_id'), body.get('makeup_condition'))
         request_key = (cid, request_id)
         if request_key in self.start_requests:
             previous = self.start_requests[request_key]
@@ -630,10 +637,11 @@ class Controller:
         if not self.usable_sync(cid):
             raise ExperimentError('请先完成浏览器时钟同步')
         prior = self.attempts(subject, rnd)
-        if any(p['status'] == 'completed' for p in prior) and body.get('confirm_retry') is not True:
+        acquisition_mode = body.get('acquisition_mode', 'round')
+        if (acquisition_mode == 'round' and any(p['status'] == 'completed'
+                and p['acquisition_mode'] == 'round' for p in prior) and body.get('confirm_retry') is not True):
             raise ExperimentError('本轮已有完成记录，请确认重采；新记录不会覆盖原记录')
-        plan = await asyncio.to_thread(plan_for, self.root, rnd, subject_id=subject,
-            high_video_id=body.get('high_video_id'), low_video_id=body.get('low_video_id'))
+        plan = await self.requested_plan(body, subject, rnd)
         plan_id = plan_fingerprint(subject, rnd, plan, participant_name=participant_name, settings=self.settings)
         if body.get('plan_id') != plan_id:
             raise ExperimentError('计划或素材已变化，请重新检查计划')
@@ -670,12 +678,15 @@ class Controller:
         directory = self.data_root/f'sub_{subject}'/f'round_{rnd:02}'/session_id
         now, snap = self.clock(), copy.deepcopy(self.settings)
         snap.update(schema_version=DATA_SCHEMA_VERSION, experiment_protocol_id=EXPERIMENT_PROTOCOL_ID,
-            questions_per_block=QUESTIONS_PER_BLOCK, questions_per_round=QUESTIONS_PER_ROUND,
+            questions_per_block=QUESTIONS_PER_BLOCK, questions_per_round=len(blocks)*QUESTIONS_PER_BLOCK,
+            acquisition_mode=acquisition_mode, makeup_video_id=body.get('makeup_video_id') if acquisition_mode == 'single_video_makeup' else None,
+            makeup_condition=body.get('makeup_condition') if acquisition_mode == 'single_video_makeup' else None,
             session_id=session_id, subject_id=subject, participant_name=participant_name, round=rnd,
             sequence_group=group_for(subject), group_assignment=assignment_for(subject),
-            high_video_id=body['high_video_id'], low_video_id=body['low_video_id'], plan_id=plan_id,
+            high_video_id=next((b['video']['video_id'] for b in blocks if b['condition'] == 'H'), None),
+            low_video_id=next((b['video']['video_id'] for b in blocks if b['condition'] == 'L'), None), plan_id=plan_id,
             plan=copy.deepcopy(plan), plan_settings=copy.deepcopy(self.settings), attempt_number=len(prior)+1,
-            retry_of_session_id=prior[-1]['session_id'] if prior else None, software_version=__version__,
+            retry_of_session_id=prior[-1]['session_id'] if prior and acquisition_mode == 'round' else None, software_version=__version__,
             python_version=platform.python_version(), platform=platform.platform(),
             dependency_versions={n: importlib.metadata.version(n) for n in ('tornado', 'bleak')},
             mode=self.mode, session_status='recording', blocks=copy.deepcopy(blocks), trials=copy.deepcopy(trials),
@@ -703,6 +714,7 @@ class Controller:
         self.session = dict(session_id=session_id, subject_id=subject, participant_name=participant_name,
             round=rnd, sequence_group=group_for(subject), group_assignment=assignment_for(subject), controller_id=cid,
             experiment_protocol_id=EXPERIMENT_PROTOCOL_ID, plan_id=plan_id, status='recording', stage='',
+            acquisition_mode=acquisition_mode,
             blocks=blocks, trials=trials, block_index=0, trial_index=0, current_block=None, current_trial=None,
             question_index=0, rest_id=None, rest=None, current_baseline_attempt=None,
             started_monotonic_ns=now, started_at_utc=self.utc(now),
@@ -711,7 +723,9 @@ class Controller:
             started_at_local=self.local_time(now), test_date=self.local_time(now)[:10])
         self.start_requests[request_key] = {'session_id': session_id, 'payload': payload}
         self.event('SESSION_START', ns=now)
-        self.event('SELECTION_CONFIRMED', details={'high_video_id': body['high_video_id'], 'low_video_id': body['low_video_id'],
+        self.event('SELECTION_CONFIRMED', details={'high_video_id': snap['high_video_id'], 'low_video_id': snap['low_video_id'],
+            'acquisition_mode': acquisition_mode, 'makeup_video_id': snap['makeup_video_id'],
+            'makeup_condition': snap['makeup_condition'],
             'participant_name': participant_name, 'sequence_group': group_for(subject), 'second_round_notice_shown': rnd == 2}, ns=now)
         self.event('PLAN_CONFIRMED', details={'plan_id': plan_id, 'experiment_protocol_id': EXPERIMENT_PROTOCOL_ID,
             'group_assignment': assignment_for(subject)}, ns=now)
@@ -1044,7 +1058,7 @@ class Controller:
             block['quiz_completed'], block['completed'] = True, True
             self.event('QUIZ_END', details={'answered_count': QUESTIONS_PER_BLOCK})
             self.event('BLOCK_END')
-            if self.session['block_index'] == 0:
+            if self.session['block_index'] < len(self.session['blocks']) - 1:
                 self.begin_rest()
             else:
                 self.update_snapshot()

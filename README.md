@@ -144,3 +144,9 @@ data/或simulation_data/
 每轮仍仅输出eeg_raw.csv、labels.csv、config.json三个正式文件。用config.json内各block的accepted_baseline_attempt_id找到采用的静息，用baseline_attempts中的半开行号范围[start_sample_row_index,end_sample_row_index_exclusive)提取；不要把审核等待或已被重做替代的段混入最终静息。脑电行另含stage、block_id、baseline_attempt_id供核对。其他尝试仍可供分析佩戴调整前后的差异。
 
 模拟模式默认是25/20 μV振幅的人工正弦加少量人工噪声，仅用于软件演示。软件验证脚本使用独立目录注入突跳、漂移、削顶和平直；这些合成信号不是人体脑电或生理参考范围。
+
+## 单视频补做
+
+登记页将采集类型设为“单视频补做”，填写姓名、原被试编号和轮次，选择补做视频及该视频的高/低兴趣度。检查计划、连接设备并确认音量后开始。流程为30秒睁眼静息、信号确认、完整视频的10个片段与双项自评、4道课后题，完成后自动保存。
+
+每次补做在对应的 data/sub_编号/round_轮次/ 下创建独立会话目录，包含 eeg_raw.csv、labels.csv 和 config.json。配置的 acquisition_mode 为 single_video_makeup，makeup_video_id 和 makeup_condition 记录所选视频与兴趣条件。完成状态表示该次单视频补做完整。分析时使用被试、轮次、视频和采集类型关联记录，并按实验方案选择对应的采集尝试。

@@ -126,3 +126,9 @@ signal_quality算法版本为signal-quality-heuristic-v1，参数随plan_setting
 完成30秒但未确认就结束会话的尝试标为unaccepted。手动结束/重做可能与上一帧具有相同主机接收时间，这时以左闭右开的行号范围区分归属；固定30秒到期后的新帧均归baseline_review。
 
 充分观察要求当前连续段累计有效观察至少5秒，并且最近5秒覆盖率至少90%（minimum_window_coverage_ratio）；累计观察同时受有效样本数和主机接收跨度约束。continuous_observation_seconds、window_coverage_ratio可供复核。正常BLE批量抖动不会仅因滑动窗口略少于5秒而反复回到积累状态。
+
+## 单视频补做记录
+
+config.json 的 acquisition_mode 为 round（整轮）或 single_video_makeup（单视频补做）。旧记录缺少该字段时按 round 解释。补做包含一个 block、10个 trial、一次正式采用的30秒基线、10组双项自评、4道课后题。makeup_video_id 保存视频编号，makeup_condition 保存 H/L 兴趣条件，subject_id、participant_name 和 round 指明归属。分组依然按编号确定，补做视频的兴趣条件使用登记值。
+
+补做采用独立 session_id 和真实采集时间，block_order 从1开始，trial_order_in_round 在该次补做中为1至10。questions_per_round 表示该会话的题目总数，补做为4。session_status=completed 代表本次补做完整。补做没有视频间休息事件，保存校验仍检查每个片段、评分、静息、题目及媒体边界。retry_of_session_id 仅用于整轮重采，补做通过被试、轮次、视频和采集类型归档。

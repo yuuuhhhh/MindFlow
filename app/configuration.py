@@ -492,19 +492,27 @@ def plan_fingerprint(subject_id: str, round: int, plan: list[dict],
 
 
 def plan_for(root: Path, round: int, *, subject_id: str,
-             high_video_id: str, low_video_id: str) -> list[dict]:
+             high_video_id: str = None, low_video_id: str = None,
+             acquisition_mode: str = "round", makeup_video_id: str = None,
+             makeup_condition: str = None) -> list[dict]:
     _round(round)
     assignment = group_assignment(subject_id, round)
-    if not isinstance(high_video_id, str) or not isinstance(low_video_id, str) or high_video_id == low_video_id:
+    if acquisition_mode not in ("round", "single_video_makeup"):
+        raise ConfigurationError("采集类型无效")
+    single = acquisition_mode == "single_video_makeup"
+    if single and (makeup_condition not in ("H", "L") or not isinstance(makeup_video_id, str)):
+        raise ConfigurationError("请选择补做视频和高/低兴趣度")
+    if not single and (not isinstance(high_video_id, str) or not isinstance(low_video_id, str) or high_video_id == low_video_id):
         raise ConfigurationError("请选择两个不同的视频，分别作为H和L")
     videos = {video["video_id"]: video for video in validate_manifest(root)}
     if not videos:
         raise ConfigurationError(f"正式素材待配置，请提供视频、9个暂停点和{QUESTIONS_PER_BLOCK}道课后题")
-    selected = {"H": high_video_id, "L": low_video_id}
+    selected = {makeup_condition: makeup_video_id} if single else {"H": high_video_id, "L": low_video_id}
     if any(value not in videos for value in selected.values()):
         raise ConfigurationError("所选视频不在当前可用视频库中")
     result = []
-    for order, condition in enumerate(assignment["conditions"], 1):
+    conditions = [makeup_condition] if single else assignment["conditions"]
+    for order, condition in enumerate(conditions, 1):
         validated = videos[selected[condition]]
         video = _video_metadata(Path(root), validated, with_hash=True)
         if any(video[key] != validated[key] for key in

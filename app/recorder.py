@@ -275,40 +275,51 @@ class Recorder:
             return
         plan = snapshot.get('plan')
         blocks = snapshot.get('blocks')
-        if not isinstance(plan, list) or len(plan) != 2 or not isinstance(blocks, list) or len(blocks) != 2:
-            raise OSError('每轮必须包含两个视频和完整计划')
+        mode = snapshot.get('acquisition_mode', 'round')
+        if mode not in ('round', 'single_video_makeup'):
+            raise OSError('采集类型无效')
+        single = mode == 'single_video_makeup'
+        block_count = 1 if single else 2
+        trial_count = block_count * 10
+        question_count = block_count * QUESTIONS_PER_BLOCK
+        if not isinstance(plan, list) or len(plan) != block_count or not isinstance(blocks, list) or len(blocks) != block_count:
+            raise OSError('视频数量与采集计划不一致')
+        if single and (snapshot.get('makeup_condition') not in ('H', 'L')
+                or snapshot.get('makeup_video_id') != plan[0].get('video', {}).get('video_id')
+                or snapshot.get('makeup_condition') != plan[0].get('condition')):
+            raise OSError('补做视频或兴趣条件与计划不一致')
         if snapshot.get('plan_id') != plan_fingerprint(subject, rnd, plan, participant_name=name,
                                                        settings=snapshot.get('plan_settings')):
             raise OSError('身份、素材、分段或题库计划指纹校验失败')
-        expected_counts = {'questionnaires_submitted': 20, 'quiz_answers_submitted': QUESTIONS_PER_ROUND,
-                           'blocks_completed': 2, 'baselines_completed': 2}
+        expected_counts = {'questionnaires_submitted': trial_count, 'quiz_answers_submitted': question_count,
+                           'blocks_completed': block_count, 'baselines_completed': block_count}
         if any(type(snapshot.get('summary', {}).get(key)) is not int
                or snapshot['summary'][key] != count for key, count in expected_counts.items()):
-            raise OSError('完成摘要与本轮2个视频、20份自评、8题不一致')
+            raise OSError('完成摘要与采集计划要求不一致')
         required = {'SESSION_START': 1, 'SESSION_END': 1, 'PLAN_CONFIRMED': 1,
-                    'SELECTION_CONFIRMED': 1, 'BLOCK_START': 2, 'BLOCK_END': 2,
-                    'BASELINE_ACCEPTED': 2, 'TRIAL_START': 20,
-                    'TRIAL_END': 20, 'PROBE_ONSET': 20, 'RATING_SUBMITTED': 20,
-                    'QUIZ_START': 2, 'QUIZ_END': 2, 'QUESTION_ONSET': QUESTIONS_PER_ROUND,
-                    'QUIZ_ANSWER_SUBMITTED': QUESTIONS_PER_ROUND, 'REST_START': 1, 'REST_END': 1}
+                    'SELECTION_CONFIRMED': 1, 'BLOCK_START': block_count, 'BLOCK_END': block_count,
+                    'BASELINE_ACCEPTED': block_count, 'TRIAL_START': trial_count,
+                    'TRIAL_END': trial_count, 'PROBE_ONSET': trial_count, 'RATING_SUBMITTED': trial_count,
+                    'QUIZ_START': block_count, 'QUIZ_END': block_count, 'QUESTION_ONSET': question_count,
+                    'QUIZ_ANSWER_SUBMITTED': question_count, 'REST_START': block_count-1, 'REST_END': block_count-1}
         types = [row['event_type'] for row in labels]
         if not rows or any(types.count(kind) != count for kind, count in required.items()):
-            raise OSError('完整性校验失败：需2次基线、20组评分、8题和1次视频间休息')
+            raise OSError('完整性校验失败：静息、片段、自评、课后题或休息事件不齐')
         block_ids = [block.get('block_id') for block in blocks]
-        if any(not isinstance(value, str) or not value for value in block_ids) or len(set(block_ids)) != 2:
+        if any(not isinstance(value, str) or not value for value in block_ids) or len(set(block_ids)) != block_count:
             raise OSError('视频块编号必须唯一')
         attempt_count = sum(len(block.get('baseline_attempts', [])) for block in blocks)
-        if types.count('BASELINE_RESTART') != attempt_count-2:
+        if types.count('BASELINE_RESTART') != attempt_count-block_count:
             raise OSError('静息重做事件数量不匹配')
         flat = [trial for block in blocks for trial in block.get('trials', [])]
-        if snapshot.get('trials') != flat or len(flat) != TRIALS_PER_ROUND:
+        if snapshot.get('trials') != flat or len(flat) != trial_count:
             raise OSError('片段层级与平铺trial记录不一致')
         trial_ids = [trial.get('trial_id') for trial in flat]
-        if any(not isinstance(value, str) or not value for value in trial_ids) or len(set(trial_ids)) != 20:
-            raise OSError('20个片段必须具有不同trial_id')
-        expected_conditions = group_assignment(subject, rnd)['conditions']
+        if any(not isinstance(value, str) or not value for value in trial_ids) or len(set(trial_ids)) != trial_count:
+            raise OSError('片段必须具有不同trial_id')
+        expected_conditions = [snapshot['makeup_condition']] if single else group_assignment(subject, rnd)['conditions']
         videos = [block.get('video', {}).get('video_id') for block in blocks]
-        if any(not value for value in videos) or videos[0] == videos[1]:
+        if any(not value for value in videos) or len(set(videos)) != block_count:
             raise OSError('本轮H/L必须选择两个不同视频')
 
         def matching(kind, **fields):
@@ -453,17 +464,18 @@ class Recorder:
                     raise OSError('课后题答案或后台判分校验失败')
                 expected_core += ['QUESTION_ONSET', 'QUIZ_ANSWER_SUBMITTED']
             expected_core += ['QUIZ_END', 'BLOCK_END']
-            if index == 1:
+            if index < block_count:
                 expected_core += ['REST_START', 'REST_END']
         expected_core.append('SESSION_END')
         core_kinds = set(expected_core)
         if [kind for kind in types if kind in core_kinds] != expected_core:
             raise OSError('实验阶段、片段、测验或休息执行顺序不正确')
-        rest_start = one('REST_START')
-        rest_end = one('REST_END')
-        if (int(rest_end['event_monotonic_ns']) < int(rest_start['event_monotonic_ns'])
-                or rest_start['trial_id'] or rest_end['trial_id']):
-            raise OSError('视频间休息时间或作用域无效')
+        if block_count > 1:
+            rest_start = one('REST_START')
+            rest_end = one('REST_END')
+            if (int(rest_end['event_monotonic_ns']) < int(rest_start['event_monotonic_ns'])
+                    or rest_start['trial_id'] or rest_end['trial_id']):
+                raise OSError('视频间休息时间或作用域无效')
         for kind in ('TRIAL_START', 'TRIAL_END', 'RATING_SUBMITTED'):
             if [row['trial_id'] for row in matching(kind)] != trial_ids:
                 raise OSError('片段跨视频执行顺序校验失败')

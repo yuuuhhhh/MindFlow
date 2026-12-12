@@ -176,6 +176,43 @@ class ControllerTests(unittest.IsolatedAsyncioTestCase):
                 response_option_id=answer["correct_option_id"], request_id=f"quiz-{block['block_id']}-{index}")
             await self.controller.action("quiz_answer", self.last_quiz_answer)
 
+    async def test_single_video_makeup_completes_and_verifies(self):
+        for condition in ("H", "L"):
+            with self.subTest(condition=condition):
+                await self.start(acquisition_mode="single_video_makeup",
+                                 makeup_video_id="V02", makeup_condition=condition)
+                self.assertEqual(len(self.controller.session["blocks"]), 1)
+                self.assertEqual(self.controller.session["current_block"]["condition"], condition)
+                await self.advance(30)
+                await self.finish_video()
+                self.assertEqual(self.controller.session["status"], "completed")
+                directory = Path(self.controller.session["output_directory"])
+                snapshot = json.loads((directory / "config.json").read_text(encoding="utf-8"))
+                self.assertEqual(snapshot["summary"]["questionnaires_submitted"], 10)
+                self.assertEqual(snapshot["summary"]["quiz_answers_submitted"], 4)
+                self.assertEqual(snapshot["summary"]["baselines_completed"], 1)
+                self.assertEqual(snapshot["acquisition_mode"], "single_video_makeup")
+                self.assertEqual(snapshot["makeup_video_id"], "V02")
+                with (directory / "labels.csv").open(encoding="utf-8", newline="") as stream:
+                    kinds = [row["event_type"] for row in csv.DictReader(stream)]
+                self.assertNotIn("REST_START", kinds)
+                await self.controller.action("quiz_answer", self.last_quiz_answer)
+                self.assertEqual(self.controller.session["summary"]["quiz_answers_submitted"], 4)
+
+    async def test_single_video_makeup_validates_selection_and_plan(self):
+        for extra in (dict(acquisition_mode="unknown"),
+                      dict(acquisition_mode="single_video_makeup", makeup_video_id="V02", makeup_condition="X"),
+                      dict(acquisition_mode="single_video_makeup", makeup_video_id="missing", makeup_condition="H")):
+            with self.assertRaises(ValueError):
+                await self.controller.action("preflight", self.body(**self.identity(**extra)))
+        body = self.body(**self.identity(acquisition_mode="single_video_makeup",
+                         makeup_video_id="V02", makeup_condition="H"),
+                         request_id="makeup-plan-test", audio_confirmed=True)
+        preview = await self.controller.action("preflight", body)
+        body.update(plan_id=preview["plan_id"], makeup_condition="L")
+        with self.assertRaises(ExperimentError):
+            await self.controller.action("start", body)
+
     async def continue_rest(self):
         body = self.body(rest_id=self.controller.session["rest_id"], request_id="rest-continue-request")
         await self.controller.action("rest_continue", body)
